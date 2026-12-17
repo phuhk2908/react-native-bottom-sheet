@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { Insets, StyleProp, ViewStyle } from 'react-native';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { PanGestureConfig } from 'react-native-gesture-handler';
 import type {
   AnimatedStyle,
   ReduceMotion,
@@ -345,14 +345,12 @@ export type AnimateToPositionType = (
 ) => void;
 
 export type BottomSheetGestureProps = {
-  activeOffsetX: Parameters<PanGesture['activeOffsetX']>[0];
-  activeOffsetY: Parameters<PanGesture['activeOffsetY']>[0];
+  activeOffsetX: PanGestureConfig['activeOffsetX'];
+  activeOffsetY: PanGestureConfig['activeOffsetY'];
 
-  failOffsetY: Parameters<PanGesture['failOffsetY']>[0];
-  failOffsetX: Parameters<PanGesture['failOffsetX']>[0];
+  failOffsetY: PanGestureConfig['failOffsetY'];
+  failOffsetX: PanGestureConfig['failOffsetX'];
 
-  simultaneousHandlers: Parameters<
-    PanGesture['simultaneousWithExternalGesture']
-  >[0];
-  waitFor: Parameters<PanGesture['requireExternalGestureToFail']>[0];
+  simultaneousHandlers: PanGestureConfig['simultaneousWith'];
+  waitFor: PanGestureConfig['requireToFail'];
 };

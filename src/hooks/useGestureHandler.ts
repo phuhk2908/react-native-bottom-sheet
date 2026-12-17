@@ -1,15 +1,16 @@
 import { useCallback } from 'react';
 import {
-  type GestureStateChangeEvent,
-  type GestureUpdateEvent,
-  type PanGestureChangeEventPayload,
-  type PanGestureHandlerEventPayload,
+  type PanGestureActiveEvent,
+  type PanGestureDeactivateEvent,
+  type PanGestureFinalizeEvent,
   State,
 } from 'react-native-gesture-handler';
 import type { SharedValue } from 'react-native-reanimated';
 import { GESTURE_SOURCE } from '../constants';
 import type {
+  GestureDeactivateEventPayloadType,
   GestureEventHandlerCallbackType,
+  GestureFinalizeEventPayloadType,
   GestureHandlersHookType,
 } from '../types';
 
@@ -19,46 +20,41 @@ export const useGestureHandler: GestureHandlersHookType = (
   gestureSource: SharedValue<GESTURE_SOURCE>,
   onStart: GestureEventHandlerCallbackType,
   onChange: GestureEventHandlerCallbackType,
-  onEnd: GestureEventHandlerCallbackType,
-  onFinalize: GestureEventHandlerCallbackType
+  onEnd: GestureEventHandlerCallbackType<GestureDeactivateEventPayloadType>,
+  onFinalize: GestureEventHandlerCallbackType<GestureFinalizeEventPayloadType>
 ) => {
   const handleOnStart = useCallback(
-    (event: GestureStateChangeEvent<PanGestureHandlerEventPayload>) => {
+    (event: PanGestureActiveEvent) => {
       'worklet';
-      state.value = State.BEGAN;
+      state.value = State.ACTIVE;
       gestureSource.value = source;
 
       onStart(source, event);
-      return;
     },
     [state, gestureSource, source, onStart]
   );
 
   const handleOnChange = useCallback(
-    (
-      event: GestureUpdateEvent<
-        PanGestureHandlerEventPayload & PanGestureChangeEventPayload
-      >
-    ) => {
+    (event: PanGestureActiveEvent) => {
       'worklet';
       if (gestureSource.value !== source) {
         return;
       }
 
-      state.value = event.state;
+      state.value = State.ACTIVE;
       onChange(source, event);
     },
     [state, gestureSource, source, onChange]
   );
 
   const handleOnEnd = useCallback(
-    (event: GestureStateChangeEvent<PanGestureHandlerEventPayload>) => {
+    (event: PanGestureDeactivateEvent) => {
       'worklet';
       if (gestureSource.value !== source) {
         return;
       }
 
-      state.value = event.state;
+      state.value = event.canceled ? State.CANCELLED : State.END;
       gestureSource.value = GESTURE_SOURCE.UNDETERMINED;
 
       onEnd(source, event);
@@ -67,13 +63,13 @@ export const useGestureHandler: GestureHandlersHookType = (
   );
 
   const handleOnFinalize = useCallback(
-    (event: GestureStateChangeEvent<PanGestureHandlerEventPayload>) => {
+    (event: PanGestureFinalizeEvent) => {
       'worklet';
       if (gestureSource.value !== source) {
         return;
       }
 
-      state.value = event.state;
+      state.value = event.canceled ? State.CANCELLED : State.END;
       gestureSource.value = GESTURE_SOURCE.UNDETERMINED;
 
       onFinalize(source, event);

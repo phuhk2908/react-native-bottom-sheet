@@ -1,9 +1,10 @@
 import React, { memo, useContext, useMemo } from 'react';
 import { RefreshControl, type RefreshControlProps } from 'react-native';
 import {
-  Gesture,
   GestureDetector,
-  type SimultaneousGesture,
+  type NativeGesture,
+  type NativeGestureConfig,
+  useNativeGesture,
 } from 'react-native-gesture-handler';
 import Animated, { useAnimatedProps } from 'react-native-reanimated';
 import { SCROLLABLE_STATUS } from '../../constants';
@@ -13,7 +14,7 @@ import { useBottomSheetInternal } from '../../hooks';
 const AnimatedRefreshControl = Animated.createAnimatedComponent(RefreshControl);
 
 interface BottomSheetRefreshControlProps extends RefreshControlProps {
-  scrollableGesture: SimultaneousGesture;
+  scrollableGesture: NativeGesture;
 }
 
 function BottomSheetRefreshControlComponent({
@@ -41,23 +42,25 @@ function BottomSheetRefreshControlComponent({
     [animatedScrollableState]
   );
 
-  const gesture = useMemo(
-    () =>
-      draggableGesture
-        ? Gesture.Native()
-            .simultaneousWithExternalGesture(
-              ...draggableGesture.toGestureArray(),
-              ...scrollableGesture.toGestureArray()
-            )
-            .shouldCancelWhenOutside(true)
-        : undefined,
-    [draggableGesture, scrollableGesture]
-  );
+  const simultaneousWith = useMemo<
+    NativeGestureConfig['simultaneousWith']
+  >(() => {
+    if (!draggableGesture) {
+      return undefined;
+    }
+    return [draggableGesture, scrollableGesture];
+  }, [draggableGesture, scrollableGesture]);
+
+  const gesture = useNativeGesture({
+    enabled: Boolean(draggableGesture),
+    simultaneousWith,
+    shouldCancelWhenOutside: true,
+  });
 
   //#endregion
 
   // render
-  if (gesture) {
+  if (draggableGesture) {
     return (
       <GestureDetector gesture={gesture}>
         <AnimatedRefreshControl

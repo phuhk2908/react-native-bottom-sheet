@@ -15,8 +15,6 @@ interface TextProps {
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
-Animated.addWhitelistedNativeProps?.({ text: true });
-
 const ReText = ({ text, value: _providedValue, style }: TextProps) => {
   const providedValue = useDerivedValue(() => {
     if (!_providedValue) {

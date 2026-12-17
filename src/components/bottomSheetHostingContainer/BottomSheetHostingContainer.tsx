@@ -1,4 +1,10 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react';
+import React, {
+  type ComponentRef,
+  memo,
+  useCallback,
+  useMemo,
+  useRef,
+} from 'react';
 import {
   Dimensions,
   type LayoutChangeEvent,
@@ -23,7 +29,7 @@ function BottomSheetHostingContainerComponent({
   children,
 }: BottomSheetHostingContainerProps) {
   //#region refs
-  const containerRef = useRef<View>(null);
+  const containerRef = useRef<ComponentRef<typeof View>>(null);
   //#endregion
 
   //#region styles

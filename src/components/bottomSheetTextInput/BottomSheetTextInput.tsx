@@ -1,4 +1,5 @@
 import React, {
+  type ComponentRef,
   forwardRef,
   memo,
   useCallback,
@@ -13,11 +14,11 @@ import { findNodeHandle } from '../../utilities';
 import type { BottomSheetTextInputProps } from './types';
 
 const BottomSheetTextInputComponent = forwardRef<
-  TextInput | undefined,
+  ComponentRef<typeof RNTextInput> | undefined,
   BottomSheetTextInputProps
 >(({ onFocus, onBlur, ...rest }, providedRef) => {
   //#region refs
-  const ref = useRef<TextInput>(null);
+  const ref = useRef<ComponentRef<typeof RNTextInput>>(null);
   //#endregion
 
   //#region hooks
@@ -76,7 +77,9 @@ const BottomSheetTextInputComponent = forwardRef<
 
   //#region effects
   useEffect(() => {
-    const componentNode = findNodeHandle(ref.current);
+    const componentNode = findNodeHandle(
+      ref.current as unknown as Parameters<typeof findNodeHandle>[0]
+    );
     if (!componentNode) {
       return;
     }

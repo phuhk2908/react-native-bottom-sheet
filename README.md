@@ -1,6 +1,6 @@
 # React Native Bottom Sheet
 
-[![Reanimated v3 & v4 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/master?label=Reanimated%20v3%20%26%20v4&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v2 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v4?label=Reanimated%20v2&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)  [![Reanimated v1 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v2?label=Reanimated%20v1&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)<br>
+[![Reanimated v4 & RNGH v3 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v6?label=v6%20Reanimated%20v4&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v3 & v4 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/master?label=v5%20Reanimated%20v3%20%26%20v4&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v2 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v4?label=Reanimated%20v2&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v1 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v2?label=Reanimated%20v1&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)<br>
 [![license](https://img.shields.io/npm/l/@gorhom/bottom-sheet?style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![npm](https://img.shields.io/badge/types-included-blue?style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![runs with expo](https://img.shields.io/badge/Runs%20with%20Expo-4630EB.svg?style=flat-square&logo=EXPO&labelColor=f3f3f3&logoColor=000)](https://expo.io/) <br> ![NPM Downloads](https://img.shields.io/npm/dw/%40gorhom%2Fbottom-sheet?style=flat-square)
 
 
@@ -20,7 +20,7 @@ A performant interactive bottom sheet with fully configurable options 🚀
 - Support [pull to refresh](https://gorhom.dev/react-native-bottom-sheet/pull-to-refresh) for scrollables.
 - Support `FlatList`, `SectionList`, `ScrollView` & `View` scrolling interactions, [read more](https://gorhom.dev/react-native-bottom-sheet/scrollables).
 - Support `React Navigation` Integration, [read more](https://gorhom.dev/react-native-bottom-sheet/react-navigation-integration).
-- Compatible with `Reanimated` v1-4.
+- Compatible with `Reanimated` v4 & `Gesture Handler` v3 (New Architecture only; see [v6 Migration Guide](./MIGRATION_V6.md)).
 - Compatible with `Expo`.
 - Accessibility support.
 - Written in `TypeScript`.
@@ -34,16 +34,16 @@ Check out [the documentation website](https://gorhom.dev/react-native-bottom-she
 
 ```bash
 # npm
-npm install @gorhom/bottom-sheet@^5
+npm install @gorhom/bottom-sheet@^6
 
 # pnpm
-pnpm add @gorhom/bottom-sheet@^5
+pnpm add @gorhom/bottom-sheet@^6
 
 # bun
-bun add @gorhom/bottom-sheet@^5
+bun add @gorhom/bottom-sheet@^6
 
 # yarn
-yarn add @gorhom/bottom-sheet@^5
+yarn add @gorhom/bottom-sheet@^6
 ```
 
 ### Install from GitHub Release (Prebuilt Tarball)
@@ -54,21 +54,21 @@ Instead, install the prebuilt `.tgz` asset attached to a [GitHub Release](https:
 
 ```bash
 # npm
-npm install https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+npm install https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
 
 # pnpm
-pnpm add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+pnpm add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
 
 # bun
-bun add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+bun add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
 
 # yarn
-yarn add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+yarn add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
 ```
 
-### Dependencies
+### Dependencies (Reanimated v4 + Worklets + RNGH v3 — New Architecture Only)
 
-#### With Reanimated v4 (New Architecture)
+Requires React `>= 19`, React Native `>= 0.82` (New Architecture), `react-native-reanimated >= 4.0.0`, `react-native-worklets >= 0.7.0`, and `react-native-gesture-handler >= 3.0.0`:
 
 ```bash
 # npm
@@ -87,28 +87,7 @@ yarn add react-native-reanimated react-native-worklets react-native-gesture-hand
 npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
 ```
 
-Make sure `'react-native-worklets/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app.
-
-#### With Reanimated v3
-
-```bash
-# npm
-npm install react-native-reanimated react-native-gesture-handler
-
-# pnpm
-pnpm add react-native-reanimated react-native-gesture-handler
-
-# bun
-bun add react-native-reanimated react-native-gesture-handler
-
-# yarn
-yarn add react-native-reanimated react-native-gesture-handler
-
-# Expo
-npx expo install react-native-reanimated react-native-gesture-handler
-```
-
-Make sure `'react-native-reanimated/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app.
+Make sure `'react-native-worklets/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app. If your app uses Reanimated v3 or RNGH v2, use the [`master` (v5.x)](https://github.com/phuhk2908/react-native-bottom-sheet/tree/master) branch instead.
 
 ## Development
 
@@ -127,15 +106,17 @@ npm run lint && npm run typescript && npm test && npm run build
 Pushing any `v*` tag triggers [`.github/workflows/release-tarball.yml`](./.github/workflows/release-tarball.yml), which validates (`lint`, `typescript`, `test`, `build`), runs `npm pack`, verifies tarball contents, and publishes a GitHub Release with `gorhom-bottom-sheet-<version>.tgz` attached:
 
 ```bash
-git tag v5.2.15-reanimated4
-git push origin v5.2.15-reanimated4
+git tag v6.0.0-alpha.1
+git push origin v6.0.0-alpha.1
 ```
 
 ## Versioning
 
-This library been written in 3 versions of `Reanimated`, and kept all implementation in separate branches:
+This library keeps separate branches for major ecosystem generations:
 
-- **`v5`** | [branch](https://github.com/gorhom/react-native-bottom-sheet/tree/master) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/master/CHANGELOG.md) : written with `Reanimated v3 & v4` & `Gesture Handler v2`.
+- **`v6`** | [branch](https://github.com/phuhk2908/react-native-bottom-sheet/tree/v6) | [migration](./MIGRATION_V6.md) : `Reanimated v4` + `react-native-worklets` + `Gesture Handler v3` (New Architecture only).
+
+- **`v5`** | [branch](https://github.com/phuhk2908/react-native-bottom-sheet/tree/master) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/master/CHANGELOG.md) : `Reanimated v3 & v4` + `Gesture Handler v2`.
 
 - `v4` (not maintained) | [branch](https://github.com/gorhom/react-native-bottom-sheet/tree/v4) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/v4/CHANGELOG.md) : written with `Reanimated v2`.
 

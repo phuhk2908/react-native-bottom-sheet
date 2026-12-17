@@ -1,8 +1,5 @@
 import { memo } from 'react';
-import {
-  type DefaultSectionT,
-  SectionList as RNSectionList,
-} from 'react-native';
+import { SectionList as RNSectionList } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SCROLLABLE_TYPE } from '../../constants';
 import { createBottomSheetScrollableComponent } from './createBottomSheetScrollableComponent';
@@ -10,6 +7,8 @@ import type {
   BottomSheetSectionListMethods,
   BottomSheetSectionListProps,
 } from './types';
+
+type DefaultSectionT = Record<string, unknown>;
 
 const AnimatedSectionList = Animated.createAnimatedComponent(RNSectionList);
 

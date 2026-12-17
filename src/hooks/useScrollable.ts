@@ -1,5 +1,4 @@
 import { type RefObject, useCallback, useRef } from 'react';
-import type { NodeHandle } from 'react-native';
 import {
   type SharedValue,
   useDerivedValue,
@@ -99,7 +98,7 @@ export const useScrollable = (
   const removeScrollableRef = useCallback(
     (ref: RefObject<Scrollable | null>) => {
       // find node handle id
-      let id: NodeHandle | null;
+      let id: number | null | undefined;
       try {
         id = findNodeHandle(ref.current);
       } catch {

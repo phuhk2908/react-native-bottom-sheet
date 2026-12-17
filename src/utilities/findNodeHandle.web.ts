@@ -1,7 +1,6 @@
-import {
-  findNodeHandle as _findNodeHandle,
-  type NodeHandle,
-} from 'react-native';
+import { findNodeHandle as _findNodeHandle } from 'react-native';
+
+type NodeHandle = number;
 
 /**
  * Type bridge for accessing undocumented React Native scroll component internals.
@@ -28,7 +27,7 @@ export function findNodeHandle(
   let nodeHandle: NodeHandle | null = null;
 
   try {
-    nodeHandle = _findNodeHandle(componentOrHandle);
+    nodeHandle = _findNodeHandle(componentOrHandle) ?? null;
     if (nodeHandle) {
       return nodeHandle;
     }

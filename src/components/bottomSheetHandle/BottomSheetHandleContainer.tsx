@@ -1,6 +1,16 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react';
+import React, {
+  type ComponentRef,
+  memo,
+  useCallback,
+  useMemo,
+  useRef,
+} from 'react';
 import type { LayoutChangeEvent, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  type PanGestureConfig,
+  usePanGesture,
+} from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import {
   type BoundingClientRect,
@@ -12,6 +22,11 @@ import { print } from '../../utilities';
 import { DEFAULT_ENABLE_HANDLE_PANNING_GESTURE } from '../bottomSheet/constants';
 import type { BottomSheetHandleContainerProps } from './types';
 
+type ExternalGestureRelation = Exclude<
+  NonNullable<PanGestureConfig['simultaneousWith']>,
+  unknown[]
+>;
+
 function BottomSheetHandleContainerComponent({
   animatedIndex,
   animatedPosition,
@@ -22,7 +37,7 @@ function BottomSheetHandleContainerComponent({
   handleIndicatorStyle: _providedIndicatorStyle,
 }: BottomSheetHandleContainerProps) {
   //#region refs
-  const ref = useRef<View>(null);
+  const ref = useRef<ComponentRef<typeof View>>(null);
   //#endregion
 
   //#region hooks
@@ -39,11 +54,15 @@ function BottomSheetHandleContainerComponent({
   //#endregion
 
   //#region variables
-  const simultaneousHandlers = useMemo<unknown[]>(() => {
-    const refs = [];
+  const simultaneousHandlers = useMemo(() => {
+    const refs: ExternalGestureRelation[] = [];
 
     if (_internalSimultaneousHandlers) {
-      refs.push(_internalSimultaneousHandlers);
+      if (Array.isArray(_internalSimultaneousHandlers)) {
+        refs.push(..._internalSimultaneousHandlers);
+      } else {
+        refs.push(_internalSimultaneousHandlers);
+      }
     }
 
     if (_providedSimultaneousHandlers) {
@@ -56,56 +75,22 @@ function BottomSheetHandleContainerComponent({
 
     return refs;
   }, [_providedSimultaneousHandlers, _internalSimultaneousHandlers]);
-  const panGesture = useMemo(() => {
-    let gesture = Gesture.Pan()
-      .enabled(enableHandlePanningGesture)
-      .shouldCancelWhenOutside(false)
-      .runOnJS(false)
-      .onStart(handlePanGestureHandler.handleOnStart)
-      .onChange(handlePanGestureHandler.handleOnChange)
-      .onEnd(handlePanGestureHandler.handleOnEnd)
-      .onFinalize(handlePanGestureHandler.handleOnFinalize);
-
-    if (waitFor) {
-      gesture = gesture.requireExternalGestureToFail(waitFor);
-    }
-
-    if (simultaneousHandlers.length > 0) {
-      gesture = gesture.simultaneousWithExternalGesture(
-        ...(simultaneousHandlers as never[])
-      );
-    }
-
-    if (activeOffsetX) {
-      gesture = gesture.activeOffsetX(activeOffsetX);
-    }
-
-    if (activeOffsetY) {
-      gesture = gesture.activeOffsetY(activeOffsetY);
-    }
-
-    if (failOffsetX) {
-      gesture = gesture.failOffsetX(failOffsetX);
-    }
-
-    if (failOffsetY) {
-      gesture = gesture.failOffsetY(failOffsetY);
-    }
-
-    return gesture;
-  }, [
+  const panGesture = usePanGesture({
+    enabled: enableHandlePanningGesture,
+    shouldCancelWhenOutside: false,
+    runOnJS: false,
+    onActivate: handlePanGestureHandler.handleOnStart,
+    onUpdate: handlePanGestureHandler.handleOnChange,
+    onDeactivate: handlePanGestureHandler.handleOnEnd,
+    onFinalize: handlePanGestureHandler.handleOnFinalize,
+    requireToFail: waitFor,
+    simultaneousWith:
+      simultaneousHandlers.length > 0 ? simultaneousHandlers : undefined,
     activeOffsetX,
     activeOffsetY,
-    enableHandlePanningGesture,
     failOffsetX,
     failOffsetY,
-    simultaneousHandlers,
-    waitFor,
-    handlePanGestureHandler.handleOnChange,
-    handlePanGestureHandler.handleOnEnd,
-    handlePanGestureHandler.handleOnFinalize,
-    handlePanGestureHandler.handleOnStart,
-  ]);
+  });
   //#endregion
 
   //#region callbacks

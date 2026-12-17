@@ -1,11 +1,11 @@
 import React from 'react';
 import {
   GestureDetector,
-  type SimultaneousGesture,
+  type NativeGesture,
 } from 'react-native-gesture-handler';
 
 interface BottomSheetDraggableScrollableProps {
-  scrollableGesture?: SimultaneousGesture;
+  scrollableGesture?: NativeGesture;
   children: React.ReactNode;
 }
 

@@ -8,8 +8,10 @@ import {
   SCROLLABLE_TYPE,
 } from '../constants';
 import type {
+  GestureDeactivateEventPayloadType,
   GestureEventHandlerCallbackType,
   GestureEventsHandlersHookType,
+  GestureFinalizeEventPayloadType,
 } from '../types';
 import { scheduleOnRN } from '../utilities';
 import { clamp } from '../utilities/clamp';
@@ -257,171 +259,173 @@ export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
         context,
       ]
     );
-    const handleOnEnd: GestureEventHandlerCallbackType = useCallback(
-      function handleOnEnd(source, { translationY, absoluteY, velocityY }) {
-        'worklet';
-        const { highestDetentPosition, detents, closedDetentPosition } =
-          animatedDetentsState.get();
-        if (
-          highestDetentPosition === undefined ||
-          detents === undefined ||
-          detents.length === 0 ||
-          closedDetentPosition === undefined
-        ) {
-          return;
-        }
-
-        const highestSnapPoint = highestDetentPosition;
-        const isSheetAtHighestSnapPoint =
-          animatedPosition.value === highestSnapPoint;
-        const {
-          refreshable: scrollableIsRefreshable,
-          contentOffsetY: scrollableContentOffsetY,
-          type: scrollableType,
-        } = animatedScrollableState.get();
-
-        /**
-         * if scrollable is refreshable and sheet position at the highest
-         * point, then do not interact with current gesture.
-         */
-        if (
-          source === GESTURE_SOURCE.CONTENT &&
-          scrollableIsRefreshable &&
-          isSheetAtHighestSnapPoint
-        ) {
-          return;
-        }
-
-        /**
-         * if the sheet is in a temporary position and the gesture ended above
-         * the current position, then we snap back to the temporary position.
-         */
-        if (
-          isInTemporaryPosition.value &&
-          context.value.initialPosition >= animatedPosition.value
-        ) {
-          if (context.value.initialPosition > animatedPosition.value) {
-            animateToPosition(
-              context.value.initialPosition,
-              ANIMATION_SOURCE.GESTURE,
-              velocityY / 2
-            );
-          }
-          return;
-        }
-
-        /**
-         * close keyboard if current position is below the recorded
-         * start position and keyboard still shown.
-         */
-        const isScrollable =
-          scrollableType !== SCROLLABLE_TYPE.UNDETERMINED &&
-          scrollableType !== SCROLLABLE_TYPE.VIEW;
-
-        /**
-         * if keyboard is shown and the sheet is dragged down,
-         * then we dismiss the keyboard.
-         */
-        if (
-          context.value.initialKeyboardStatus === KEYBOARD_STATUS.SHOWN &&
-          animatedPosition.value > context.value.initialPosition
-        ) {
-          /**
-           * if the platform is ios, current content is scrollable and
-           * the end touch point is below the keyboard position then
-           * we exit the method.
-           *
-           * because the the keyboard dismiss is interactive in iOS.
-           */
-          const { window } = animatedLayoutState.get();
+    const handleOnEnd: GestureEventHandlerCallbackType<GestureDeactivateEventPayloadType> =
+      useCallback(
+        function handleOnEnd(source, { translationY, absoluteY, velocityY }) {
+          'worklet';
+          const { highestDetentPosition, detents, closedDetentPosition } =
+            animatedDetentsState.get();
           if (
-            !(
-              Platform.OS === 'ios' &&
-              isScrollable &&
-              absoluteY >
-                window.height -
-                  animatedKeyboardState.get().heightWithinContainer
-            )
+            highestDetentPosition === undefined ||
+            detents === undefined ||
+            detents.length === 0 ||
+            closedDetentPosition === undefined
           ) {
-            scheduleOnRN(dismissKeyboard);
+            return;
           }
-        }
 
-        /**
-         * reset isInTemporaryPosition value
-         */
-        if (isInTemporaryPosition.value) {
-          isInTemporaryPosition.value = false;
-        }
+          const highestSnapPoint = highestDetentPosition;
+          const isSheetAtHighestSnapPoint =
+            animatedPosition.value === highestSnapPoint;
+          const {
+            refreshable: scrollableIsRefreshable,
+            contentOffsetY: scrollableContentOffsetY,
+            type: scrollableType,
+          } = animatedScrollableState.get();
 
-        /**
-         * clone snap points array, and insert the container height
-         * if pan down to close is enabled.
-         */
-        const snapPoints = detents.slice();
-        if (enablePanDownToClose) {
-          snapPoints.unshift(closedDetentPosition);
-        }
+          /**
+           * if scrollable is refreshable and sheet position at the highest
+           * point, then do not interact with current gesture.
+           */
+          if (
+            source === GESTURE_SOURCE.CONTENT &&
+            scrollableIsRefreshable &&
+            isSheetAtHighestSnapPoint
+          ) {
+            return;
+          }
 
-        const wasGestureHandledByScrollView =
-          source === GESTURE_SOURCE.CONTENT && scrollableContentOffsetY > 0;
+          /**
+           * if the sheet is in a temporary position and the gesture ended above
+           * the current position, then we snap back to the temporary position.
+           */
+          if (
+            isInTemporaryPosition.value &&
+            context.value.initialPosition >= animatedPosition.value
+          ) {
+            if (context.value.initialPosition > animatedPosition.value) {
+              animateToPosition(
+                context.value.initialPosition,
+                ANIMATION_SOURCE.GESTURE,
+                velocityY / 2
+              );
+            }
+            return;
+          }
 
-        let rawDestinationPosition =
-          translationY + context.value.initialPosition;
+          /**
+           * close keyboard if current position is below the recorded
+           * start position and keyboard still shown.
+           */
+          const isScrollable =
+            scrollableType !== SCROLLABLE_TYPE.UNDETERMINED &&
+            scrollableType !== SCROLLABLE_TYPE.VIEW;
 
-        if (wasGestureHandledByScrollView) {
-          rawDestinationPosition -= scrollableContentOffsetY;
-        }
+          /**
+           * if keyboard is shown and the sheet is dragged down,
+           * then we dismiss the keyboard.
+           */
+          if (
+            context.value.initialKeyboardStatus === KEYBOARD_STATUS.SHOWN &&
+            animatedPosition.value > context.value.initialPosition
+          ) {
+            /**
+             * if the platform is ios, current content is scrollable and
+             * the end touch point is below the keyboard position then
+             * we exit the method.
+             *
+             * because the the keyboard dismiss is interactive in iOS.
+             */
+            const { window } = animatedLayoutState.get();
+            if (
+              !(
+                Platform.OS === 'ios' &&
+                isScrollable &&
+                absoluteY >
+                  window.height -
+                    animatedKeyboardState.get().heightWithinContainer
+              )
+            ) {
+              scheduleOnRN(dismissKeyboard);
+            }
+          }
 
-        /**
-         * calculate the destination point, using redash.
-         */
-        const destinationPoint = snapPoint(
-          rawDestinationPosition,
-          velocityY,
-          snapPoints
-        );
+          /**
+           * reset isInTemporaryPosition value
+           */
+          if (isInTemporaryPosition.value) {
+            isInTemporaryPosition.value = false;
+          }
 
-        /**
-         * if destination point is the same as the current position,
-         * then no need to perform animation.
-         */
-        if (destinationPoint === animatedPosition.value) {
-          return;
-        }
+          /**
+           * clone snap points array, and insert the container height
+           * if pan down to close is enabled.
+           */
+          const snapPoints = detents.slice();
+          if (enablePanDownToClose) {
+            snapPoints.unshift(closedDetentPosition);
+          }
 
-        /**
-         * prevents snapping from top to middle / bottom with repeated interrupted scrolls
-         */
-        if (wasGestureHandledByScrollView && isSheetAtHighestSnapPoint) {
-          return;
-        }
+          const wasGestureHandledByScrollView =
+            source === GESTURE_SOURCE.CONTENT && scrollableContentOffsetY > 0;
 
-        animateToPosition(
-          destinationPoint,
-          ANIMATION_SOURCE.GESTURE,
-          velocityY / 2
-        );
-      },
-      [
-        enablePanDownToClose,
-        isInTemporaryPosition,
-        animatedScrollableState,
-        animatedLayoutState,
-        animatedDetentsState,
-        animatedKeyboardState,
-        animatedPosition,
-        animateToPosition,
-        context,
-      ]
-    );
-    const handleOnFinalize: GestureEventHandlerCallbackType = useCallback(
-      function handleOnFinalize() {
-        'worklet';
-        context.set({ ...INITIAL_CONTEXT });
-      },
-      [context]
-    );
+          let rawDestinationPosition =
+            translationY + context.value.initialPosition;
+
+          if (wasGestureHandledByScrollView) {
+            rawDestinationPosition -= scrollableContentOffsetY;
+          }
+
+          /**
+           * calculate the destination point, using redash.
+           */
+          const destinationPoint = snapPoint(
+            rawDestinationPosition,
+            velocityY,
+            snapPoints
+          );
+
+          /**
+           * if destination point is the same as the current position,
+           * then no need to perform animation.
+           */
+          if (destinationPoint === animatedPosition.value) {
+            return;
+          }
+
+          /**
+           * prevents snapping from top to middle / bottom with repeated interrupted scrolls
+           */
+          if (wasGestureHandledByScrollView && isSheetAtHighestSnapPoint) {
+            return;
+          }
+
+          animateToPosition(
+            destinationPoint,
+            ANIMATION_SOURCE.GESTURE,
+            velocityY / 2
+          );
+        },
+        [
+          enablePanDownToClose,
+          isInTemporaryPosition,
+          animatedScrollableState,
+          animatedLayoutState,
+          animatedDetentsState,
+          animatedKeyboardState,
+          animatedPosition,
+          animateToPosition,
+          context,
+        ]
+      );
+    const handleOnFinalize: GestureEventHandlerCallbackType<GestureFinalizeEventPayloadType> =
+      useCallback(
+        function handleOnFinalize() {
+          'worklet';
+          context.set({ ...INITIAL_CONTEXT });
+        },
+        [context]
+      );
     //#endregion
 
     return {

@@ -1,5 +1,9 @@
 import React, { memo, useMemo } from 'react';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  type PanGestureConfig,
+  usePanGesture,
+} from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { BottomSheetDraggableContext } from '../../contexts/gesture';
 import {
@@ -7,6 +11,11 @@ import {
   useBottomSheetInternal,
 } from '../../hooks';
 import type { BottomSheetDraggableViewProps } from './types';
+
+type ExternalGestureRelation = Exclude<
+  NonNullable<PanGestureConfig['simultaneousWith']>,
+  unknown[]
+>;
 
 const BottomSheetDraggableViewComponent = ({
   nativeGestureRef,
@@ -30,7 +39,7 @@ const BottomSheetDraggableViewComponent = ({
 
   //#region variables
   const simultaneousHandlers = useMemo(() => {
-    const refs = [];
+    const refs: ExternalGestureRelation[] = [];
 
     if (nativeGestureRef) {
       refs.push(nativeGestureRef);
@@ -54,56 +63,22 @@ const BottomSheetDraggableViewComponent = ({
     nativeGestureRef,
     refreshControlGestureRef,
   ]);
-  const draggableGesture = useMemo(() => {
-    let gesture = Gesture.Pan()
-      .enabled(enableContentPanningGesture)
-      .shouldCancelWhenOutside(false)
-      .runOnJS(false)
-      .onStart(contentPanGestureHandler.handleOnStart)
-      .onChange(contentPanGestureHandler.handleOnChange)
-      .onEnd(contentPanGestureHandler.handleOnEnd)
-      .onFinalize(contentPanGestureHandler.handleOnFinalize);
-
-    if (waitFor) {
-      gesture = gesture.requireExternalGestureToFail(waitFor);
-    }
-
-    if (simultaneousHandlers.length > 0) {
-      gesture = gesture.simultaneousWithExternalGesture(
-        ...(simultaneousHandlers as never[])
-      );
-    }
-
-    if (activeOffsetX) {
-      gesture = gesture.activeOffsetX(activeOffsetX);
-    }
-
-    if (activeOffsetY) {
-      gesture = gesture.activeOffsetY(activeOffsetY);
-    }
-
-    if (failOffsetX) {
-      gesture = gesture.failOffsetX(failOffsetX);
-    }
-
-    if (failOffsetY) {
-      gesture = gesture.failOffsetY(failOffsetY);
-    }
-
-    return gesture;
-  }, [
+  const draggableGesture = usePanGesture({
+    enabled: enableContentPanningGesture,
+    shouldCancelWhenOutside: false,
+    runOnJS: false,
+    onActivate: contentPanGestureHandler.handleOnStart,
+    onUpdate: contentPanGestureHandler.handleOnChange,
+    onDeactivate: contentPanGestureHandler.handleOnEnd,
+    onFinalize: contentPanGestureHandler.handleOnFinalize,
+    requireToFail: waitFor,
+    simultaneousWith:
+      simultaneousHandlers.length > 0 ? simultaneousHandlers : undefined,
     activeOffsetX,
     activeOffsetY,
-    enableContentPanningGesture,
     failOffsetX,
     failOffsetY,
-    simultaneousHandlers,
-    waitFor,
-    contentPanGestureHandler.handleOnChange,
-    contentPanGestureHandler.handleOnEnd,
-    contentPanGestureHandler.handleOnFinalize,
-    contentPanGestureHandler.handleOnStart,
-  ]);
+  });
   //#endregion
 
   return (

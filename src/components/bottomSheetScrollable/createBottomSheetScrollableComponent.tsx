@@ -1,10 +1,5 @@
-import React, {
-  forwardRef,
-  useContext,
-  useImperativeHandle,
-  useMemo,
-} from 'react';
-import { Gesture } from 'react-native-gesture-handler';
+import React, { forwardRef, useContext, useImperativeHandle } from 'react';
+import { useNativeGesture } from 'react-native-gesture-handler';
 import { useAnimatedProps } from 'react-native-reanimated';
 import {
   SCROLLABLE_DECELERATION_RATE_MAPPER,
@@ -85,15 +80,14 @@ export function createBottomSheetScrollableComponent<T, P>(
       [animatedScrollableState, showsVerticalScrollIndicator]
     );
 
-    const scrollableGesture = useMemo(
-      () =>
-        draggableGesture
-          ? Gesture.Native()
-              .simultaneousWithExternalGesture(draggableGesture)
-              .shouldCancelWhenOutside(false)
-          : undefined,
-      [draggableGesture]
-    );
+    const nativeScrollableGesture = useNativeGesture({
+      enabled: Boolean(draggableGesture),
+      simultaneousWith: draggableGesture ?? undefined,
+      shouldCancelWhenOutside: false,
+    });
+    const scrollableGesture = draggableGesture
+      ? nativeScrollableGesture
+      : undefined;
     //#endregion
 
     //#region callbacks

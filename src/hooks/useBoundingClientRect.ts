@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect } from 'react';
+import { type ComponentRef, type RefObject, useLayoutEffect } from 'react';
 import type { View } from 'react-native';
 import { isFabricInstalled } from '../utilities/isFabricInstalled';
 
@@ -13,7 +13,7 @@ export type BoundingClientRect = {
   bottom: number;
 };
 
-type FabricView = View & {
+type FabricView = ComponentRef<typeof View> & {
   unstable_getBoundingClientRect?: () => BoundingClientRect;
   getBoundingClientRect?: () => BoundingClientRect;
 };
@@ -47,7 +47,7 @@ type FabricView = View & {
  * ```
  */
 export function useBoundingClientRect(
-  ref: RefObject<View | null>,
+  ref: RefObject<ComponentRef<typeof View> | null>,
   handler: (layout: BoundingClientRect) => void
 ) {
   useLayoutEffect(() => {

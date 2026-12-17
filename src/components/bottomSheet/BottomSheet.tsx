@@ -9,7 +9,7 @@ import React, {
 } from 'react';
 import { Dimensions, Platform, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
-import Animated, {
+import {
   cancelAnimation,
   Extrapolation,
   interpolate,
@@ -83,10 +83,6 @@ import {
   INITIAL_VALUE,
 } from './constants';
 import type { AnimateToPositionType, BottomSheetProps } from './types';
-
-Animated.addWhitelistedUIProps?.({
-  decelerationRate: true,
-});
 
 type BottomSheet = BottomSheetMethods;
 

@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import { StyleSheet, type ViewProps } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, useTapGesture } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -87,12 +87,14 @@ const BottomSheetBackdropComponent = ({
   //#endregion
 
   //#region tap gesture
-  const tapHandler = useMemo(() => {
-    const gesture = Gesture.Tap().onEnd(() => {
-      scheduleOnRN(handleOnPress);
-    });
-    return gesture;
-  }, [handleOnPress]);
+  const tapHandler = useTapGesture({
+    onDeactivate: event => {
+      'worklet';
+      if (!event.canceled) {
+        scheduleOnRN(handleOnPress);
+      }
+    },
+  });
   //#endregion
 
   //#region styles

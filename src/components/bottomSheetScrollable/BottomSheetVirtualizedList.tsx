@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { type ComponentProps, type ComponentType, memo } from 'react';
 import { VirtualizedList as RNVirtualizedList } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SCROLLABLE_TYPE } from '../../constants';
@@ -8,8 +8,11 @@ import type {
   BottomSheetVirtualizedListProps,
 } from './types';
 
-const AnimatedVirtualizedList =
-  Animated.createAnimatedComponent(RNVirtualizedList);
+const AnimatedVirtualizedList = Animated.createAnimatedComponent(
+  RNVirtualizedList as unknown as ComponentType<
+    ComponentProps<typeof RNVirtualizedList>
+  >
+);
 
 const BottomSheetVirtualizedListComponent =
   createBottomSheetScrollableComponent<

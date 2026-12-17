@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Dimensions } from 'react-native';
+import { Dimensions, type ScaledSize } from 'react-native';
 import {
   cancelAnimation,
   makeMutable,
@@ -118,13 +118,16 @@ export function useAnimatedLayout(
     [state, containerLayoutState, verticalInset, modal]
   );
   useEffect(() => {
-    const subscription = Dimensions.addEventListener('change', ({ window }) => {
-      state.modify(_state => {
-        'worklet';
-        _state.window = window;
-        return _state;
-      });
-    });
+    const subscription = Dimensions.addEventListener(
+      'change',
+      ({ window }: { window: ScaledSize }) => {
+        state.modify(_state => {
+          'worklet';
+          _state.window = window;
+          return _state;
+        });
+      }
+    );
 
     return () => {
       subscription.remove();

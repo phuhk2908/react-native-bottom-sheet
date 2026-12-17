@@ -1,6 +1,5 @@
 import type React from 'react';
 import type { ViewProps } from 'react-native';
-import type { PanGestureHandlerProperties } from 'react-native-gesture-handler';
 import type {
   BottomSheetVariables,
   NullableAccessibilityProps,
@@ -31,12 +30,10 @@ export interface BottomSheetDefaultHandleProps
   children?: React.ReactNode | React.ReactNode[];
 }
 
-export type BottomSheetHandleContainerProps = Pick<
-  PanGestureHandlerProperties,
-  'simultaneousHandlers'
-> & {
+export type BottomSheetHandleContainerProps = {
   handleComponent: React.FC<BottomSheetDefaultHandleProps>;
-} & Pick<
+} & Partial<Pick<BottomSheetProps, 'simultaneousHandlers'>> &
+  Pick<
     BottomSheetProps,
     'enableHandlePanningGesture' | 'handleIndicatorStyle' | 'handleStyle'
   > &

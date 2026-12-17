@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { type ComponentRef, useRef } from 'react';
 import { type TextProps as RNTextProps, TextInput } from 'react-native';
 import Animated, {
   type AnimatedProps,
@@ -17,7 +17,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 const ReText = (props: TextProps) => {
   const { text, value: _providedValue, style } = { style: {}, ...props };
-  const textRef = useRef<TextInput>(null);
+  const textRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const providedValue = useDerivedValue(() => {
     const value =
@@ -34,7 +34,11 @@ const ReText = (props: TextProps) => {
   useAnimatedReaction(
     () => providedValue.value,
     result => {
-      textRef.current?.setNativeProps({
+      (
+        textRef.current as unknown as {
+          setNativeProps?: (props: { text: string }) => void;
+        } | null
+      )?.setNativeProps?.({
         text: result,
       });
     },

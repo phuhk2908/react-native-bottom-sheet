@@ -10,11 +10,9 @@ import type {
   SectionList,
 } from 'react-native';
 import type {
-  GestureEventPayload,
-  GestureStateChangeEvent,
-  GestureUpdateEvent,
-  PanGestureChangeEventPayload,
-  PanGestureHandlerEventPayload,
+  PanGestureActiveEvent,
+  PanGestureDeactivateEvent,
+  PanGestureFinalizeEvent,
   State,
 } from 'react-native-gesture-handler';
 import type {
@@ -130,7 +128,10 @@ export type ScrollableState = {
   contentOffsetY: number;
   refreshable: boolean;
 };
-export type Scrollable = FlatList | ScrollView | SectionList;
+export type Scrollable =
+  | React.ComponentRef<typeof FlatList>
+  | React.ComponentRef<typeof ScrollView>
+  | React.ComponentRef<typeof SectionList>;
 export type ScrollableRef = {
   id: number;
   node: React.RefObject<Scrollable | null>;
@@ -150,10 +151,6 @@ export interface TimingConfig {
 export type SpringConfig = {
   stiffness?: number;
   overshootClamping?: boolean;
-  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
-  restDisplacementThreshold?: number;
-  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
-  restSpeedThreshold?: number;
   energyThreshold?: number;
   velocity?: number;
   reduceMotion?: ReduceMotion;
@@ -178,23 +175,24 @@ export type Primitive = string | number | boolean;
 //#endregion
 
 //#region hooks
-export type GestureEventPayloadType = GestureEventPayload &
-  PanGestureHandlerEventPayload;
+export type GestureEventPayloadType = PanGestureActiveEvent;
+export type GestureDeactivateEventPayloadType = PanGestureDeactivateEvent;
+export type GestureFinalizeEventPayloadType = PanGestureFinalizeEvent;
 
 export type GestureEventContextType = {
   didStart?: boolean;
 };
 
-export type GestureEventHandlerCallbackType = (
+export type GestureEventHandlerCallbackType<T = GestureEventPayloadType> = (
   source: GESTURE_SOURCE,
-  payload: GestureEventPayloadType
+  payload: T
 ) => void;
 
 export type GestureEventsHandlersHookType = () => {
   handleOnStart: GestureEventHandlerCallbackType;
   handleOnChange: GestureEventHandlerCallbackType;
-  handleOnEnd: GestureEventHandlerCallbackType;
-  handleOnFinalize: GestureEventHandlerCallbackType;
+  handleOnEnd: GestureEventHandlerCallbackType<GestureDeactivateEventPayloadType>;
+  handleOnFinalize: GestureEventHandlerCallbackType<GestureFinalizeEventPayloadType>;
 };
 
 export type GestureHandlersHookType = (
@@ -203,23 +201,13 @@ export type GestureHandlersHookType = (
   gestureSource: SharedValue<GESTURE_SOURCE>,
   onStart: GestureEventHandlerCallbackType,
   onChange: GestureEventHandlerCallbackType,
-  onEnd: GestureEventHandlerCallbackType,
-  onFinalize: GestureEventHandlerCallbackType
+  onEnd: GestureEventHandlerCallbackType<GestureDeactivateEventPayloadType>,
+  onFinalize: GestureEventHandlerCallbackType<GestureFinalizeEventPayloadType>
 ) => {
-  handleOnStart: (
-    event: GestureStateChangeEvent<PanGestureHandlerEventPayload>
-  ) => void;
-  handleOnChange: (
-    event: GestureUpdateEvent<
-      PanGestureHandlerEventPayload & PanGestureChangeEventPayload
-    >
-  ) => void;
-  handleOnEnd: (
-    event: GestureStateChangeEvent<PanGestureHandlerEventPayload>
-  ) => void;
-  handleOnFinalize: (
-    event: GestureStateChangeEvent<PanGestureHandlerEventPayload>
-  ) => void;
+  handleOnStart: (event: PanGestureActiveEvent) => void;
+  handleOnChange: (event: PanGestureActiveEvent) => void;
+  handleOnEnd: (event: PanGestureDeactivateEvent) => void;
+  handleOnFinalize: (event: PanGestureFinalizeEvent) => void;
 };
 
 type ScrollEventHandlerCallbackType<C = never> = (
