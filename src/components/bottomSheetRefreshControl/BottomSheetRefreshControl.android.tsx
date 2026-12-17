@@ -38,7 +38,7 @@ function BottomSheetRefreshControlComponent({
     () => ({
       enabled: animatedScrollableState.value === SCROLLABLE_STATUS.UNLOCKED,
     }),
-    [animatedScrollableState.value]
+    [animatedScrollableState]
   );
 
   const gesture = useMemo(

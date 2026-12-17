@@ -45,13 +45,8 @@ export function useBoundingClientRect(
   ref: RefObject<View | null>,
   handler: (layout: BoundingClientRect) => void
 ) {
-  if (!isFabricInstalled()) {
-    return;
-  }
-
-  // biome-ignore lint/correctness/useHookAtTopLevel: `isFabricInstalled` is a constant that will not change during the runtime
   useLayoutEffect(() => {
-    if (!ref || !ref.current) {
+    if (!isFabricInstalled() || !ref || !ref.current) {
       return;
     }
 
@@ -77,5 +72,5 @@ export function useBoundingClientRect(
       const layout = ref.current.getBoundingClientRect();
       handler(layout);
     }
-  });
+  }, [ref, handler]);
 }

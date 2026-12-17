@@ -55,5 +55,10 @@
   "resolutions": {
     "use-latest-callback": "^0.2.3"
   },
+  "pnpm": {
+    "overrides": {
+      "use-latest-callback": "^0.2.3"
+    }
+  },
   "private": true
 }

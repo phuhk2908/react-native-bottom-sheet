@@ -56,7 +56,7 @@ export interface BottomSheetInternalContextType
   removeScrollableRef: (ref: RefObject<Scrollable>) => void;
 
   // refs
-  textInputNodesRef: React.MutableRefObject<Set<number>>;
+  textInputNodesRef: { current: Set<number> };
 }
 
 export const BottomSheetInternalContext =

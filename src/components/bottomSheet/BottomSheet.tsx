@@ -14,8 +14,6 @@ import Animated, {
   Extrapolation,
   interpolate,
   ReduceMotion,
-  runOnJS,
-  runOnUI,
   useAnimatedReaction,
   useDerivedValue,
   useReducedMotion,
@@ -53,6 +51,8 @@ import {
   getKeyboardAnimationConfigs,
   normalizeSnapPoint,
   print,
+  scheduleOnRN,
+  scheduleOnUI,
 } from '../../utilities';
 import { BottomSheetBackgroundContainer } from '../bottomSheetBackground';
 // import BottomSheetDebugView from '../bottomSheetDebugView';
@@ -84,7 +84,7 @@ import {
 } from './constants';
 import type { AnimateToPositionType, BottomSheetProps } from './types';
 
-Animated.addWhitelistedUIProps({
+Animated.addWhitelistedUIProps?.({
   decelerationRate: true,
 });
 
@@ -537,7 +537,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         const { nextIndex, nextPosition } = animatedAnimationState.get();
 
         if (__DEV__) {
-          runOnJS(print)({
+          scheduleOnRN(print, {
             component: 'BottomSheet',
             method: 'animateToPositionCompleted',
             params: {
@@ -554,11 +554,11 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
 
         // callbacks
         if (nextIndex !== animatedCurrentIndex.get()) {
-          runOnJS(handleOnChange)(nextIndex, nextPosition);
+          scheduleOnRN(handleOnChange, nextIndex, nextPosition);
         }
 
         if (nextIndex === -1) {
-          runOnJS(handleOnClose)();
+          scheduleOnRN(handleOnClose);
         }
 
         animatedCurrentIndex.set(nextIndex);
@@ -592,7 +592,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
       ) {
         'worklet';
         if (__DEV__) {
-          runOnJS(print)({
+          scheduleOnRN(print, {
             component: 'BottomSheet',
             method: 'animateToPosition',
             params: {
@@ -683,7 +683,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         /**
          * fire `onAnimate` callback
          */
-        runOnJS(handleOnAnimate)(index, position);
+        scheduleOnRN(handleOnAnimate, index, position);
 
         /**
          * start animation
@@ -739,7 +739,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         }
 
         if (__DEV__) {
-          runOnJS(print)({
+          scheduleOnRN(print, {
             component: 'BottomSheet',
             method: 'setToPosition',
             params: {
@@ -1144,7 +1144,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
        */
       isInTemporaryPosition.value = false;
 
-      runOnUI(animateToPosition)(
+      scheduleOnUI(
+        animateToPosition,
         targetPosition,
         ANIMATION_SOURCE.USER,
         0,
@@ -1156,7 +1157,6 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         position: number | string,
         animationConfigs?: WithSpringConfig | WithTimingConfig
       ) {
-        'worklet';
         if (__DEV__) {
           print({
             component: 'BottomSheet',
@@ -1181,7 +1181,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
          */
         const { nextPosition, isForcedClosing } = animatedAnimationState.get();
         if (
-          !isLayoutCalculated ||
+          !isLayoutCalculated.value ||
           targetPosition === nextPosition ||
           isForcedClosing
         ) {
@@ -1193,7 +1193,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
          */
         isInTemporaryPosition.value = true;
 
-        runOnUI(animateToPosition)(
+        scheduleOnUI(
+          animateToPosition,
           targetPosition,
           ANIMATION_SOURCE.USER,
           0,
@@ -1247,7 +1248,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
          */
         isInTemporaryPosition.value = false;
 
-        runOnUI(animateToPosition)(
+        scheduleOnUI(
+          animateToPosition,
           targetPosition,
           ANIMATION_SOURCE.USER,
           0,
@@ -1307,7 +1309,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
           };
         });
 
-        runOnUI(animateToPosition)(
+        scheduleOnUI(
+          animateToPosition,
           targetPosition,
           ANIMATION_SOURCE.USER,
           0,
@@ -1362,7 +1365,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
          */
         isInTemporaryPosition.value = false;
 
-        runOnUI(animateToPosition)(
+        scheduleOnUI(
+          animateToPosition,
           targetPosition,
           ANIMATION_SOURCE.USER,
           0,
@@ -1404,7 +1408,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         const { nextPosition, nextIndex, isForcedClosing } =
           animatedAnimationState.get();
         if (
-          !isLayoutCalculated ||
+          !isLayoutCalculated.value ||
           nextIndex === 0 ||
           targetPosition === nextPosition ||
           isForcedClosing
@@ -1417,7 +1421,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
          */
         isInTemporaryPosition.value = false;
 
-        runOnUI(animateToPosition)(
+        scheduleOnUI(
+          animateToPosition,
           targetPosition,
           ANIMATION_SOURCE.USER,
           0,
@@ -1571,6 +1576,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         }
       },
       [
+        animateToPosition,
+        animatedLayoutState,
         animatedContainerHeightDidChange,
         animatedAnimationState,
         animatedDetentsState,
@@ -1605,7 +1612,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         }
 
         if (__DEV__) {
-          runOnJS(print)({
+          scheduleOnRN(print, {
             component: 'BottomSheet',
             method: 'useAnimatedReaction::OnSnapPointChange',
             category: 'effect',
@@ -1617,7 +1624,12 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
 
         evaluatePosition(ANIMATION_SOURCE.SNAP_POINT_CHANGE);
       },
-      [isLayoutCalculated, didAnimateOnMount, animatedDetentsState]
+      [
+        evaluatePosition,
+        isLayoutCalculated,
+        didAnimateOnMount,
+        animatedDetentsState,
+      ]
     );
 
     /**
@@ -1673,7 +1685,7 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
               : Math.abs(height - containerOffset.bottom);
 
         if (__DEV__) {
-          runOnJS(print)({
+          scheduleOnRN(print, {
             component: 'BottomSheet',
             method: 'useAnimatedReaction::OnKeyboardStateChange',
             category: 'effect',
@@ -1743,9 +1755,12 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
         keyboardBehavior,
         keyboardBlurBehavior,
         android_keyboardInputMode,
+        animatedAnimationState,
+        animatedContentGestureState,
+        animatedHandleGestureState,
         animatedKeyboardState,
         animatedLayoutState,
-        getEvaluatedPosition,
+        evaluatePosition,
       ]
     );
 
@@ -1829,6 +1844,8 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
                   accessible={_providedAccessible ?? undefined}
                   accessibilityRole={_providedAccessibilityRole ?? undefined}
                   accessibilityLabel={_providedAccessibilityLabel ?? undefined}
+                  animationConfigs={_providedAnimationConfigs}
+                  overrideReduceMotion={_providedOverrideReduceMotion}
                   keyboardBehavior={keyboardBehavior}
                   detached={detached}
                 >

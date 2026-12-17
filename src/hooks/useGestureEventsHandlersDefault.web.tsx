@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Keyboard, Platform } from 'react-native';
-import { runOnJS, useSharedValue } from 'react-native-reanimated';
+import { useSharedValue } from 'react-native-reanimated';
 import {
   ANIMATION_SOURCE,
   GESTURE_SOURCE,
@@ -8,6 +8,7 @@ import {
   SCROLLABLE_TYPE,
 } from '../constants';
 import type { GestureEventHandlerCallbackType } from '../types';
+import { scheduleOnRN } from '../utilities';
 import { clamp } from '../utilities/clamp';
 import { snapPoint } from '../utilities/snapPoint';
 import { useBottomSheetInternal } from './useBottomSheetInternal';
@@ -26,15 +27,7 @@ const INITIAL_CONTEXT: GestureEventContextType = {
   isScrollablePositionLocked: false,
 };
 
-const dismissKeyboardOnJs = runOnJS(Keyboard.dismiss);
-
-// biome-ignore lint: to be addressed!
-const resetContext = (context: any) => {
-  'worklet';
-  Object.keys(context).forEach(key => {
-    context[key] = undefined;
-  });
-};
+const dismissKeyboard = Keyboard.dismiss;
 
 export const useGestureEventsHandlersDefault = () => {
   //#region variables
@@ -77,7 +70,10 @@ export const useGestureEventsHandlersDefault = () => {
        * we lock the position.
        */
       if (animatedScrollableState.get().contentOffsetY > 0) {
-        context.value.isScrollablePositionLocked = true;
+        context.value = {
+          ...context.value,
+          isScrollablePositionLocked: true,
+        };
       }
     },
     [
@@ -188,7 +184,10 @@ export const useGestureEventsHandlersDefault = () => {
         source === GESTURE_SOURCE.CONTENT &&
         animatedPosition.value === highestSnapPoint
       ) {
-        context.value.isScrollablePositionLocked = false;
+        context.value = {
+          ...context.value,
+          isScrollablePositionLocked: false,
+        };
       }
 
       /**
@@ -337,7 +336,7 @@ export const useGestureEventsHandlersDefault = () => {
               window.height - animatedKeyboardState.get().heightWithinContainer
           )
         ) {
-          dismissKeyboardOnJs();
+          scheduleOnRN(dismissKeyboard);
         }
       }
 
@@ -404,7 +403,7 @@ export const useGestureEventsHandlersDefault = () => {
   const handleOnFinalize: GestureEventHandlerCallbackType = useCallback(
     function handleOnFinalize() {
       'worklet';
-      resetContext(context);
+      context.set({ ...INITIAL_CONTEXT });
     },
     [context]
   );

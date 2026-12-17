@@ -212,14 +212,13 @@ function BottomSheetContentComponent({
       }),
     };
   }, [
-    overDragResistanceFactor,
     enableDynamicSizing,
     detached,
     animationConfigs,
     overrideReduceMotion,
     animatedLayoutState,
+    animatedPaddingBottom,
     animatedContentHeightMax,
-    animatedLayoutState,
   ]);
   const contentContainerStyle = useMemo(
     () => [

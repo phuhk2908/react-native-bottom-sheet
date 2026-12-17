@@ -86,11 +86,6 @@ const BottomSheetTextInputComponent = forwardRef<
     }
 
     return () => {
-      const componentNode = findNodeHandle(ref.current);
-      if (!componentNode) {
-        return;
-      }
-
       const keyboardState = animatedKeyboardState.get();
       /**
        * remove the keyboard state target if it belong

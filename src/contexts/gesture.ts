@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { Gesture } from 'react-native-gesture-handler/lib/typescript/handlers/gestures/gesture';
+import type { PanGesture } from 'react-native-gesture-handler';
 import type { GestureHandlersHookType } from '../types';
 
 export interface BottomSheetGestureHandlersContextType {
@@ -10,4 +10,6 @@ export interface BottomSheetGestureHandlersContextType {
 export const BottomSheetGestureHandlersContext =
   createContext<BottomSheetGestureHandlersContextType | null>(null);
 
-export const BottomSheetDraggableContext = createContext<Gesture | null>(null);
+export const BottomSheetDraggableContext = createContext<PanGesture | null>(
+  null
+);

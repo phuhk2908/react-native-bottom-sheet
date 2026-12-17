@@ -25,32 +25,31 @@ export const animate = ({
 }: AnimateParams) => {
   'worklet';
 
-  if (!configs) {
-    configs = ANIMATION_CONFIGS;
-  }
+  const baseConfigs = configs ?? ANIMATION_CONFIGS;
 
   // Users might have an accessibility setting to reduce motion turned on.
   // This prevents the animation from running when presenting the sheet, which results in
   // the bottom sheet not even appearing so we need to override it to ensure the animation runs.
   // configs.reduceMotion = ReduceMotion.Never;
 
-  if (overrideReduceMotion) {
-    configs.reduceMotion = overrideReduceMotion;
-  }
+  const resolvedConfigs = overrideReduceMotion
+    ? { ...baseConfigs, reduceMotion: overrideReduceMotion }
+    : baseConfigs;
 
   // detect animation type
   const type =
-    'duration' in configs || 'easing' in configs
+    'easing' in resolvedConfigs ||
+    ('duration' in resolvedConfigs && !('dampingRatio' in resolvedConfigs))
       ? ANIMATION_METHOD.TIMING
       : ANIMATION_METHOD.SPRING;
 
   if (type === ANIMATION_METHOD.TIMING) {
-    return withTiming(point, configs as WithTimingConfig, onComplete);
+    return withTiming(point, resolvedConfigs as WithTimingConfig, onComplete);
   }
 
   return withSpring(
     point,
-    Object.assign({ velocity }, configs) as WithSpringConfig,
+    Object.assign({ velocity }, resolvedConfigs) as WithSpringConfig,
     onComplete
   );
 };

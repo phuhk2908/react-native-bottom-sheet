@@ -150,8 +150,11 @@ export interface TimingConfig {
 export type SpringConfig = {
   stiffness?: number;
   overshootClamping?: boolean;
+  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
   restDisplacementThreshold?: number;
+  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
   restSpeedThreshold?: number;
+  energyThreshold?: number;
   velocity?: number;
   reduceMotion?: ReduceMotion;
 } & (

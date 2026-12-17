@@ -37,8 +37,6 @@ export const getKeyboardAnimationConfigs = (
         stiffness: 1000,
         mass: 3,
         overshootClamping: true,
-        restDisplacementThreshold: 10,
-        restSpeedThreshold: 10,
       };
   }
 };

@@ -32,13 +32,13 @@
   "scripts": {
     "typescript": "tsc --skipLibCheck --noEmit",
     "lint": "biome lint --error-on-warnings ./src",
-    "build": "bob build && yarn copy-dts && yarn delete-dts.js && yarn delete-debug-view",
+    "build": "bob build && node scripts/pm.js run copy-dts && node scripts/pm.js run delete-dts.js && node scripts/pm.js run delete-debug-view",
     "copy-dts": "copyfiles -u 1 \"src/**/*.d.ts\" lib/typescript",
-    "delete-debug-view": "rm -r ./lib/commonjs/components/bottomSheetDebugView && rm -r ./lib/module/components/bottomSheetDebugView && rm -r ./lib/typescript/components/bottomSheetDebugView",
+    "delete-debug-view": "rm -rf ./lib/commonjs/components/bottomSheetDebugView ./lib/module/components/bottomSheetDebugView ./lib/typescript/components/bottomSheetDebugView",
     "delete-dts.js": "find ./lib/commonjs -name '*.d.js*' -delete && find ./lib/module -name '*.d.js*' -delete",
-    "release": "rm -rf lib && yarn build && release-it",
-    "example": "yarn --cwd example",
-    "bootstrap": "yarn install && yarn example"
+    "release": "rm -rf lib && node scripts/pm.js run build && release-it",
+    "example": "node scripts/pm.js --cwd example",
+    "bootstrap": "node scripts/pm.js install && node scripts/pm.js --cwd example install"
   },
   "dependencies": {
     "@gorhom/portal": "1.0.14",
@@ -50,17 +50,17 @@
     "@commitlint/config-conventional": "^19.8.1",
     "@release-it/conventional-changelog": "^10.0.1",
     "@types/invariant": "^2.2.34",
-    "@types/react": "~18.3.12",
-    "@types/react-native": "~0.73.0",
+    "@types/react": "~19.2.10",
     "copyfiles": "^2.4.1",
     "husky": "^4.3.8",
     "lint-staged": "^13.2.2",
-    "metro-react-native-babel-preset": "^0.77.0",
-    "react": "18.3.1",
-    "react-native": "0.76.0",
+    "@react-native/babel-preset": "^0.83.0",
+    "react": "19.2.0",
+    "react-native": "0.83.6",
     "react-native-builder-bob": "^0.30.3",
-    "react-native-gesture-handler": "~2.20.2",
-    "react-native-reanimated": "~3.19.1",
+    "react-native-gesture-handler": "~2.30.0",
+    "react-native-reanimated": "~4.2.1",
+    "react-native-worklets": "~0.7.4",
     "release-it": "^19.0.4",
     "typescript": "^5.8.3"
   },
@@ -70,13 +70,17 @@
     "react": "*",
     "react-native": "*",
     "react-native-gesture-handler": ">=2.16.1",
-    "react-native-reanimated": ">=3.16.0 || >=4.0.0-"
+    "react-native-reanimated": ">=3.16.0 || >=4.0.0",
+    "react-native-worklets": ">=0.5.0"
   },
   "peerDependenciesMeta": {
     "@types/react-native": {
       "optional": true
     },
     "@types/react": {
+      "optional": true
+    },
+    "react-native-worklets": {
       "optional": true
     }
   },
@@ -94,5 +98,10 @@
   },
   "overrides": {
     "conventional-changelog-conventionalcommits": "8.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "conventional-changelog-conventionalcommits": "8.0.0"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Dimensions } from 'react-native';
 import {
+  cancelAnimation,
   makeMutable,
   type SharedValue,
   useAnimatedReaction,
@@ -48,20 +49,12 @@ export function useAnimatedLayout(
   const initialState = useMemo(() => {
     const _state = { ...INITIAL_STATE };
 
-    if (containerLayoutState) {
-      const containerLayout = containerLayoutState.get();
-      _state.containerHeight = modal
-        ? containerLayout.height - verticalInset
-        : containerLayout.height;
-      _state.containerOffset = containerLayout.offset;
-    }
-
     if (shouldOverrideHandleHeight) {
       _state.handleHeight = 0;
     }
 
     return _state;
-  }, [containerLayoutState, modal, shouldOverrideHandleHeight, verticalInset]);
+  }, [shouldOverrideHandleHeight]);
   //#endregion
 
   //#region state
@@ -88,31 +81,59 @@ export function useAnimatedLayout(
     [state, verticalInset, modal]
   );
   useAnimatedReaction(
-    () => containerLayoutState?.get().height,
+    () => {
+      if (!containerLayoutState) {
+        return undefined;
+      }
+      const layout = containerLayoutState.get();
+      return {
+        height: layout.height,
+        offset: layout.offset,
+      };
+    },
     (result, previous) => {
-      if (!result || result === previous) {
+      if (!result || result.height === INITIAL_LAYOUT_VALUE) {
         return;
       }
-      if (result === INITIAL_LAYOUT_VALUE) {
+      if (
+        previous &&
+        result.height === previous.height &&
+        result.offset.top === previous.offset.top &&
+        result.offset.bottom === previous.offset.bottom &&
+        result.offset.left === previous.offset.left &&
+        result.offset.right === previous.offset.right
+      ) {
         return;
       }
 
       state.modify(_state => {
         'worklet';
-        _state.containerHeight = modal ? result - verticalInset : result;
+        _state.containerHeight = modal
+          ? result.height - verticalInset
+          : result.height;
+        _state.containerOffset = result.offset;
         return _state;
       });
     },
-    [state, verticalInset, modal]
+    [state, containerLayoutState, verticalInset, modal]
   );
   useEffect(() => {
-    Dimensions.addEventListener('change', ({ window }) => {
+    const subscription = Dimensions.addEventListener('change', ({ window }) => {
       state.modify(_state => {
         'worklet';
         _state.window = window;
         return _state;
       });
     });
+
+    return () => {
+      subscription.remove();
+    };
+  }, [state]);
+  useEffect(() => {
+    return () => {
+      cancelAnimation(state);
+    };
   }, [state]);
   //#endregion
 

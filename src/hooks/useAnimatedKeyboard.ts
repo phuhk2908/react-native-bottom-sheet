@@ -7,13 +7,10 @@ import {
   type KeyboardEventName,
   Platform,
 } from 'react-native';
-import {
-  runOnUI,
-  useAnimatedReaction,
-  useSharedValue,
-} from 'react-native-reanimated';
+import { useAnimatedReaction, useSharedValue } from 'react-native-reanimated';
 import { KEYBOARD_STATUS } from '../constants';
 import type { KeyboardState } from '../types';
+import { scheduleOnUI } from '../utilities';
 
 const KEYBOARD_EVENT_MAPPER = {
   KEYBOARD_SHOW: Platform.select({
@@ -109,7 +106,8 @@ export const useAnimatedKeyboard = () => {
   useEffect(() => {
     const SCREEN_HEIGHT = Dimensions.get('screen').height;
     const handleOnKeyboardShow = (event: KeyboardEvent) => {
-      runOnUI(handleKeyboardEvent)(
+      scheduleOnUI(
+        handleKeyboardEvent,
         KEYBOARD_STATUS.SHOWN,
         event.endCoordinates.height,
         event.duration,
@@ -120,7 +118,8 @@ export const useAnimatedKeyboard = () => {
       );
     };
     const handleOnKeyboardHide = (event: KeyboardEvent) => {
-      runOnUI(handleKeyboardEvent)(
+      scheduleOnUI(
+        handleKeyboardEvent,
         KEYBOARD_STATUS.HIDDEN,
         event.endCoordinates.height,
         event.duration,
