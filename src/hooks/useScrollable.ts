@@ -28,8 +28,8 @@ export const useScrollable = (
   animatedAnimationState: SharedValue<AnimationState>
 ) => {
   //#region refs
-  const scrollableRef = useRef<ScrollableRef>(null);
-  const previousScrollableRef = useRef<ScrollableRef>(null);
+  const scrollableRef = useRef<ScrollableRef | null>(null);
+  const previousScrollableRef = useRef<ScrollableRef | null>(null);
   //#endregion
 
   //#region variables
@@ -90,36 +90,36 @@ export const useScrollable = (
 
     if (currentRefId !== ref.id) {
       if (scrollableRef.current) {
-        // @ts-expect-error
         previousScrollableRef.current = scrollableRef.current;
       }
-      // @ts-expect-error
       scrollableRef.current = ref;
     }
   }, []);
 
-  const removeScrollableRef = useCallback((ref: RefObject<Scrollable>) => {
-    // find node handle id
-    let id: NodeHandle | null;
-    try {
-      id = findNodeHandle(ref.current);
-    } catch {
-      return;
-    }
+  const removeScrollableRef = useCallback(
+    (ref: RefObject<Scrollable | null>) => {
+      // find node handle id
+      let id: NodeHandle | null;
+      try {
+        id = findNodeHandle(ref.current);
+      } catch {
+        return;
+      }
 
-    // get current node handle id
-    const currentRefId = scrollableRef.current?.id ?? null;
+      // get current node handle id
+      const currentRefId = scrollableRef.current?.id ?? null;
 
-    /**
-     * @DEV
-     * when the incoming node is actually the current node, we reset
-     * the current scrollable ref to the previous one.
-     */
-    if (id === currentRefId) {
-      // @ts-expect-error
-      scrollableRef.current = previousScrollableRef.current;
-    }
-  }, []);
+      /**
+       * @DEV
+       * when the incoming node is actually the current node, we reset
+       * the current scrollable ref to the previous one.
+       */
+      if (id === currentRefId) {
+        scrollableRef.current = previousScrollableRef.current;
+      }
+    },
+    []
+  );
   //#endregion
 
   return {

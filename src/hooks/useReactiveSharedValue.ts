@@ -21,10 +21,8 @@ export const useReactiveSharedValue = <T>(
      * pass a clone.
      */
     if (value !== null && typeof value === 'object') {
-      // @ts-expect-error
-      valueRef.current = makeMutable({ ...value });
+      valueRef.current = makeMutable<T>({ ...value });
     } else {
-      // @ts-expect-error
       valueRef.current = makeMutable(value);
     }
   }

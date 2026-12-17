@@ -10,7 +10,6 @@ const BUILTIN_COMMANDS = new Set([
   'uninstall',
   'run',
   'exec',
-  'test',
   'start',
   'ci',
   'update',

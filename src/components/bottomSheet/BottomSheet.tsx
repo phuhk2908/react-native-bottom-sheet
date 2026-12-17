@@ -1124,14 +1124,12 @@ const BottomSheetComponent = forwardRef<BottomSheet, BottomSheetProps>(
 
       /**
        * exit method if :
-       * - layout is not calculated.
        * - already animating to next position.
        * - sheet is forced closing.
        */
       const { nextPosition, nextIndex, isForcedClosing } =
         animatedAnimationState.get();
       if (
-        !isLayoutCalculated.value ||
         index === nextIndex ||
         targetPosition === nextPosition ||
         isForcedClosing

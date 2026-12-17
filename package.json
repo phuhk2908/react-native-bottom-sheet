@@ -34,9 +34,9 @@
     "lint": "biome lint --error-on-warnings ./src",
     "build": "bob build && node scripts/pm.js run copy-dts && node scripts/pm.js run delete-dts.js && node scripts/pm.js run delete-debug-view",
     "copy-dts": "copyfiles -u 1 \"src/**/*.d.ts\" lib/typescript",
-    "delete-debug-view": "rm -rf ./lib/commonjs/components/bottomSheetDebugView ./lib/module/components/bottomSheetDebugView ./lib/typescript/components/bottomSheetDebugView",
-    "delete-dts.js": "find ./lib/commonjs -name '*.d.js*' -delete && find ./lib/module -name '*.d.js*' -delete",
-    "release": "rm -rf lib && node scripts/pm.js run build && release-it",
+    "delete-debug-view": "node scripts/clean-lib.js --debug-view",
+    "delete-dts.js": "node scripts/clean-lib.js --dts-js",
+    "release": "node scripts/clean-lib.js --lib && node scripts/pm.js run build && release-it",
     "example": "node scripts/pm.js --cwd example",
     "bootstrap": "node scripts/pm.js install && node scripts/pm.js --cwd example install"
   },
@@ -48,13 +48,13 @@
     "@biomejs/biome": "2.4.10",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@react-native/babel-preset": "^0.83.0",
     "@release-it/conventional-changelog": "^10.0.1",
     "@types/invariant": "^2.2.34",
     "@types/react": "~19.2.10",
     "copyfiles": "^2.4.1",
     "husky": "^4.3.8",
     "lint-staged": "^13.2.2",
-    "@react-native/babel-preset": "^0.83.0",
     "react": "19.2.0",
     "react-native": "0.83.6",
     "react-native-builder-bob": "^0.30.3",
@@ -74,10 +74,10 @@
     "react-native-worklets": ">=0.5.0"
   },
   "peerDependenciesMeta": {
-    "@types/react-native": {
+    "@types/react": {
       "optional": true
     },
-    "@types/react": {
+    "@types/react-native": {
       "optional": true
     },
     "react-native-worklets": {

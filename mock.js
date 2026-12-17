@@ -20,13 +20,14 @@ const BottomSheetModalProvider = ({ children }) => {
 
 const BottomSheetBackdrop = NOOP;
 const BottomSheetHandle = NOOP;
-const BottomSheetDraggableView = BottomSheetComponent;
-const BottomSheetFooter = BottomSheetComponent;
-const BottomSheetFooterContainer = BottomSheetComponent;
 
 const BottomSheetComponent = props => {
   return props.children;
 };
+
+const BottomSheetDraggableView = BottomSheetComponent;
+const BottomSheetFooter = BottomSheetComponent;
+const BottomSheetFooterContainer = BottomSheetComponent;
 
 class BottomSheetModal extends React.Component {
   // Store mock data passed via present

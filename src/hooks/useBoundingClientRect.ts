@@ -13,6 +13,11 @@ export type BoundingClientRect = {
   bottom: number;
 };
 
+type FabricView = View & {
+  unstable_getBoundingClientRect?: () => BoundingClientRect;
+  getBoundingClientRect?: () => BoundingClientRect;
+};
+
 /**
  * A custom hook that retrieves the bounding client rectangle of a given `ref` element
  * and invokes a handler function with the layout information.
@@ -46,30 +51,26 @@ export function useBoundingClientRect(
   handler: (layout: BoundingClientRect) => void
 ) {
   useLayoutEffect(() => {
-    if (!isFabricInstalled() || !ref || !ref.current) {
+    if (!isFabricInstalled() || !ref?.current) {
       return;
     }
 
+    const view = ref.current as FabricView;
+
     if (
-      // @ts-expect-error 👉 https://github.com/facebook/react/commit/53b1f69ba
-      ref.current.unstable_getBoundingClientRect !== null &&
-      // @ts-expect-error 👉 https://github.com/facebook/react/commit/53b1f69ba
-      typeof ref.current.unstable_getBoundingClientRect === 'function'
+      view.unstable_getBoundingClientRect !== null &&
+      typeof view.unstable_getBoundingClientRect === 'function'
     ) {
-      // @ts-expect-error https://github.com/facebook/react/commit/53b1f69ba
-      const layout = ref.current.unstable_getBoundingClientRect();
+      const layout = view.unstable_getBoundingClientRect();
       handler(layout);
       return;
     }
 
     if (
-      // @ts-expect-error once it `unstable_getBoundingClientRect` gets stable 🤞.
-      ref.current.getBoundingClientRect !== null &&
-      // @ts-expect-error once it `unstable_getBoundingClientRect` gets stable 🤞.
-      typeof ref.current.getBoundingClientRect === 'function'
+      view.getBoundingClientRect !== null &&
+      typeof view.getBoundingClientRect === 'function'
     ) {
-      // @ts-expect-error once it `unstable_getBoundingClientRect` gets stable.
-      const layout = ref.current.getBoundingClientRect();
+      const layout = view.getBoundingClientRect();
       handler(layout);
     }
   }, [ref, handler]);

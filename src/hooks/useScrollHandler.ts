@@ -4,7 +4,7 @@ import {
   useSharedValue,
 } from 'react-native-reanimated';
 import type { Scrollable, ScrollableEvent } from '../types';
-import { scheduleOnRN, workletNoop as noop } from '../utilities';
+import { workletNoop as noop, scheduleOnRN } from '../utilities';
 import { useScrollEventsHandlersDefault } from './useScrollEventsHandlersDefault';
 
 export const useScrollHandler = (

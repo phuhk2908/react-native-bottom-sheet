@@ -557,24 +557,22 @@ function BottomSheetModalComponent<T = never>(
           onAnimate={handleBottomSheetOnAnimate}
           $modal={true}
         >
-          {typeof Content === 'function' ? Content({ data }) : Content}
+          {typeof Content === 'function'
+            ? (Content({ data }) as React.ReactNode)
+            : Content}
         </BottomSheet>
       </ContainerComponent>
     </Portal>
   ) : null;
 }
 
-const BottomSheetModal = memo(forwardRef(BottomSheetModalComponent)) as <
-  T = never,
->(
+const BottomSheetModalMemo = memo(forwardRef(BottomSheetModalComponent));
+BottomSheetModalMemo.displayName = 'BottomSheetModal';
+
+const BottomSheetModal = BottomSheetModalMemo as <T = never>(
   props: BottomSheetModalProps<T> & {
     ref?: React.ForwardedRef<BottomSheetModal<T>>;
   }
 ) => ReturnType<typeof BottomSheetModalComponent>;
-(
-  BottomSheetModal as React.MemoExoticComponent<
-    typeof BottomSheetModalComponent
-  >
-).displayName = 'BottomSheetModal';
 
 export default BottomSheetModal;
