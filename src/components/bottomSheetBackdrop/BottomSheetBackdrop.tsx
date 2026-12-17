@@ -88,6 +88,7 @@ const BottomSheetBackdropComponent = ({
 
   //#region tap gesture
   const tapHandler = useTapGesture({
+    enabled: pressBehavior !== 'none',
     onDeactivate: event => {
       'worklet';
       if (!event.canceled) {

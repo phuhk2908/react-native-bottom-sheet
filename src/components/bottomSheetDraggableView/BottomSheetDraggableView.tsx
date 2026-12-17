@@ -1,21 +1,13 @@
 import React, { memo, useMemo } from 'react';
-import {
-  GestureDetector,
-  type PanGestureConfig,
-  usePanGesture,
-} from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import { BottomSheetDraggableContext } from '../../contexts/gesture';
 import {
   useBottomSheetGestureHandlers,
   useBottomSheetInternal,
 } from '../../hooks';
+import type { ExternalGestureRelation } from '../bottomSheet/types';
 import type { BottomSheetDraggableViewProps } from './types';
-
-type ExternalGestureRelation = Exclude<
-  NonNullable<PanGestureConfig['simultaneousWith']>,
-  unknown[]
->;
 
 const BottomSheetDraggableViewComponent = ({
   nativeGestureRef,

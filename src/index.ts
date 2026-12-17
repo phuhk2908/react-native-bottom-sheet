@@ -68,8 +68,11 @@ export type {
 } from './components/bottomSheetScrollable';
 
 export type {
+  GestureDeactivateEventPayloadType,
   GestureEventHandlerCallbackType,
+  GestureEventPayloadType,
   GestureEventsHandlersHookType,
+  GestureFinalizeEventPayloadType,
   ScrollEventHandlerCallbackType,
   ScrollEventsHandlersHookType,
 } from './types';

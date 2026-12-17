@@ -6,11 +6,7 @@ import React, {
   useRef,
 } from 'react';
 import type { LayoutChangeEvent, View } from 'react-native';
-import {
-  GestureDetector,
-  type PanGestureConfig,
-  usePanGesture,
-} from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import {
   type BoundingClientRect,
@@ -20,12 +16,8 @@ import {
 } from '../../hooks';
 import { print } from '../../utilities';
 import { DEFAULT_ENABLE_HANDLE_PANNING_GESTURE } from '../bottomSheet/constants';
+import type { ExternalGestureRelation } from '../bottomSheet/types';
 import type { BottomSheetHandleContainerProps } from './types';
-
-type ExternalGestureRelation = Exclude<
-  NonNullable<PanGestureConfig['simultaneousWith']>,
-  unknown[]
->;
 
 function BottomSheetHandleContainerComponent({
   animatedIndex,

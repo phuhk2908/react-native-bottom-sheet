@@ -344,6 +344,11 @@ export type AnimateToPositionType = (
   configs?: WithTimingConfig | WithSpringConfig
 ) => void;
 
+export type ExternalGestureRelation = Exclude<
+  NonNullable<PanGestureConfig['simultaneousWith']>,
+  unknown[]
+>;
+
 export type BottomSheetGestureProps = {
   activeOffsetX: PanGestureConfig['activeOffsetX'];
   activeOffsetY: PanGestureConfig['activeOffsetY'];
