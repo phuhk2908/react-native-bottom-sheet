@@ -70,23 +70,18 @@ export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
           scheduleOnRN(dismissKeyboard);
         }
 
-        // store current animated position
+        // store current animated position and lock scrollable position if scrolled
+        const isScrollablePositionLocked =
+          animatedScrollableState.get().contentOffsetY > 0
+            ? true
+            : context.value.isScrollablePositionLocked;
+
         context.value = {
           ...context.value,
           initialPosition: animatedPosition.value,
           initialKeyboardStatus,
+          isScrollablePositionLocked,
         };
-
-        /**
-         * if the scrollable content is scrolled, then
-         * we lock the position.
-         */
-        if (animatedScrollableState.get().contentOffsetY > 0) {
-          context.value = {
-            ...context.value,
-            isScrollablePositionLocked: true,
-          };
-        }
       },
       [
         stopAnimation,

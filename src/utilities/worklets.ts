@@ -45,11 +45,15 @@ const fallbackRunOnUI = workletsRunOnUI ?? reanimatedModule.runOnUI;
 
 const fallbackScheduleOnRN: ScheduleOnRN = (fun, ...args) => {
   'worklet';
-  fallbackRunOnJS?.(fun)(...args);
+  if (fallbackRunOnJS) {
+    fallbackRunOnJS(fun)(...args);
+  }
 };
 
 const fallbackScheduleOnUI: ScheduleOnUI = (worklet, ...args) => {
-  fallbackRunOnUI?.(worklet)(...args);
+  if (fallbackRunOnUI) {
+    fallbackRunOnUI(worklet)(...args);
+  }
 };
 
 export const scheduleOnRN: ScheduleOnRN =

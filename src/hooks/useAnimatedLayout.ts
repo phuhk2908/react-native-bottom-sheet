@@ -128,10 +128,6 @@ export function useAnimatedLayout(
 
     return () => {
       subscription.remove();
-    };
-  }, [state]);
-  useEffect(() => {
-    return () => {
       cancelAnimation(state);
     };
   }, [state]);

@@ -21,6 +21,8 @@ export { useScrollHandler } from './hooks/useScrollHandler';
 
 //#endregion
 
+//#region components
+
 export { BottomSheetBackdrop } from './components/bottomSheetBackdrop';
 export { default as BottomSheetDraggableView } from './components/bottomSheetDraggableView';
 export {
@@ -28,7 +30,6 @@ export {
   BottomSheetFooterContainer,
 } from './components/bottomSheetFooter';
 export { BottomSheetHandle } from './components/bottomSheetHandle';
-//#region components
 export {
   BottomSheetFlashList,
   BottomSheetFlatList,

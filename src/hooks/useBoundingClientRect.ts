@@ -57,19 +57,13 @@ export function useBoundingClientRect(
 
     const view = ref.current as FabricView;
 
-    if (
-      view.unstable_getBoundingClientRect !== null &&
-      typeof view.unstable_getBoundingClientRect === 'function'
-    ) {
+    if (typeof view.unstable_getBoundingClientRect === 'function') {
       const layout = view.unstable_getBoundingClientRect();
       handler(layout);
       return;
     }
 
-    if (
-      view.getBoundingClientRect !== null &&
-      typeof view.getBoundingClientRect === 'function'
-    ) {
+    if (typeof view.getBoundingClientRect === 'function') {
       const layout = view.getBoundingClientRect();
       handler(layout);
     }

@@ -17,7 +17,7 @@ Calculated footer animated position.
 
 | type                          | default | required |
 | ----------------------------- | ------- | -------- |
-| Animated.SharedValue\<number> | 0       | NO       |
+| SharedValue\<number> | 0       | NO       |
 
 ### bottomInset
 

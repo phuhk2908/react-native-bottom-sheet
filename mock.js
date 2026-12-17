@@ -106,18 +106,8 @@ const useGestureEventsHandlersDefault = () => ({
   handleOnFinalize: NOOP,
 });
 const useBottomSheetGestureHandlers = () => ({
-  contentPanGestureHandler: {
-    handleOnStart: NOOP,
-    handleOnChange: NOOP,
-    handleOnEnd: NOOP,
-    handleOnFinalize: NOOP,
-  },
-  handlePanGestureHandler: {
-    handleOnStart: NOOP,
-    handleOnChange: NOOP,
-    handleOnEnd: NOOP,
-    handleOnFinalize: NOOP,
-  },
+  contentPanGestureHandler: useGestureEventsHandlersDefault(),
+  handlePanGestureHandler: useGestureEventsHandlersDefault(),
 });
 const useScrollHandler = () => ({
   scrollHandler: NOOP,
@@ -254,6 +244,14 @@ const KEYBOARD_INPUT_MODE = {
   adjustResize: 'adjustResize',
 };
 
+const KEYBOARD_DISMISS_THRESHOLD = 12.5;
+
+const SCROLLABLE_DECELERATION_RATE_MAPPER = {
+  [SCROLLABLE_STATUS.UNDETERMINED]: 0,
+  [SCROLLABLE_STATUS.LOCKED]: 0,
+  [SCROLLABLE_STATUS.UNLOCKED]: 1,
+};
+
 const INITIAL_LAYOUT_VALUE = -999;
 const INITIAL_CONTAINER_LAYOUT = {
   height: INITIAL_LAYOUT_VALUE,
@@ -286,8 +284,10 @@ const CONSTANTS = {
   ANIMATION_EASING,
   KEYBOARD_BEHAVIOR,
   KEYBOARD_BLUR_BEHAVIOR,
+  KEYBOARD_DISMISS_THRESHOLD,
   KEYBOARD_INPUT_MODE,
   MODAL_STACK_BEHAVIOR,
+  SCROLLABLE_DECELERATION_RATE_MAPPER,
   INITIAL_LAYOUT_VALUE,
   INITIAL_CONTAINER_LAYOUT,
 };
