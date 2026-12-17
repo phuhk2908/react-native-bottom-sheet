@@ -5,10 +5,21 @@
 ## 1. Minimum Peer Requirements
 
 - `react`: `>= 19.0.0`
-- `react-native`: `>= 0.82.0` (New Architecture / Fabric)
+- `react-native`: **`0.82` – `0.89`** (New Architecture / Fabric only; CI-verified on `0.89.1`)
 - `react-native-reanimated`: `>= 4.0.0`
 - `react-native-worklets`: `>= 0.7.0` (now required, no longer optional)
-- `react-native-gesture-handler`: `>= 3.0.0`
+- `react-native-gesture-handler`: `>= 3.0.0` (requires React Native `>= 0.82`)
+
+> Apps on React Native `<= 0.81`, Reanimated v3, RNGH v2, or the Old Architecture (Paper) should stay on `v5` ([`master` branch](https://github.com/phuhk2908/react-native-bottom-sheet/tree/master)).
+
+### Compatibility Matrix
+
+| React Native | `react-native-reanimated` | `react-native-worklets` | `react-native-gesture-handler` |
+| :----------- | :------------------------ | :---------------------- | :----------------------------- |
+| `0.82`       | `4.1.x` – `4.3.x`         | `0.7.x` – `0.8.x`       | `3.0.x`                        |
+| `0.83`–`0.84`| `4.2.x` – `4.6.x`         | `0.7.x` – `0.12.x`      | `3.0.x` – `3.3.x`              |
+| `0.85`–`0.86`| `4.3.x` – `4.7.x`         | `0.8.x` – `0.13.x`      | `3.0.x` – `3.5.x`              |
+| `0.87`–`0.89`| `4.8.x`                   | `0.14.x`                | `3.4.x` – `3.5.x`              |
 
 ## 2. Babel Configuration
 

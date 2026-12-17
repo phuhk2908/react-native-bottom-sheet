@@ -87,7 +87,18 @@ yarn add react-native-reanimated react-native-worklets react-native-gesture-hand
 npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
 ```
 
-Make sure `'react-native-worklets/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app. If your app uses Reanimated v3 or RNGH v2, use the [`master` (v5.x)](https://github.com/phuhk2908/react-native-bottom-sheet/tree/master) branch instead.
+Make sure `'react-native-worklets/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app. If your app uses React Native `<= 0.81`, Reanimated v3, or RNGH v2, use the [`master` (v5.x)](https://github.com/phuhk2908/react-native-bottom-sheet/tree/master) branch instead.
+
+#### Compatibility (`React Native 0.82 – 0.89`)
+
+`v6` supports **React Native `0.82` – `0.89`** (New Architecture / Fabric only; CI-verified on `0.89.1` with React `19.3.1`, Reanimated `4.8.1`, Worklets `0.14.2`, RNGH `3.5.1`). Minimum RN `0.82` is required by `react-native-gesture-handler` v3.
+
+| React Native | `react-native-reanimated` | `react-native-worklets` | `react-native-gesture-handler` |
+| :----------- | :------------------------ | :---------------------- | :----------------------------- |
+| `0.82`       | `4.1.x` – `4.3.x`         | `0.7.x` – `0.8.x`       | `3.0.x`                        |
+| `0.83`–`0.84`| `4.2.x` – `4.6.x`         | `0.7.x` – `0.12.x`      | `3.0.x` – `3.3.x`              |
+| `0.85`–`0.86`| `4.3.x` – `4.7.x`         | `0.8.x` – `0.13.x`      | `3.0.x` – `3.5.x`              |
+| `0.87`–`0.89`| `4.8.x`                   | `0.14.x`                | `3.4.x` – `3.5.x`              |
 
 ## Development
 
