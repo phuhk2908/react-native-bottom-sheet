@@ -69,6 +69,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Guides',
       items: [
+        'guides/migration-from-v5',
         'guides/web-support',
         'guides/dynamic-sizing',
         'guides/custom-handle',

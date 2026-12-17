@@ -7,13 +7,13 @@ slug: /troubleshooting
 hide_table_of_contents: true
 ---
 
-This section attempts to outline issues that users frequently encounter when first getting accustomed to using React Native Bottom Sheet. These issues may or may not be related to React Native Bottom Sheet itself.
+This section outlines common issues encountered when using React Native Bottom Sheet v6 with Reanimated 4 and Gesture Handler v3.
 
 ## Pressables / Touchables are not working on Android
 
-Due to wrapping the content and handle with `TapGestureHandler` & `PanGestureHandler`, any gesture interaction would not function as expected.
+Because Bottom Sheet wraps content and handle with RNGH v3 `GestureDetector` (`usePanGesture`), standard touchables may conflict with sheet gestures.
 
-To resolve this issue, please use touchables that this library provide.
+To resolve this issue, use the touchables re-exported by this library:
 
 ```tsx
 import {
@@ -25,25 +25,38 @@ import {
 
 ## Adding horizontal FlatList or ScrollView is not working properly on Android
 
-Due to wrapping the content and handle with `TapGestureHandler` & `PanGestureHandler`, any gesture interaction would not function as expected.
-
-To resolve this issue, please use `ScrollView` & `FlatList` from `react-native-gesture-handler` provide instead `react-native`.
+When nesting horizontal scrollables inside Bottom Sheet, import `ScrollView` & `FlatList` from `react-native-gesture-handler` instead of `react-native`:
 
 ```tsx
 import {
   ScrollView,
-  FlatList
+  FlatList,
 } from 'react-native-gesture-handler';
 ```
 
-## My component gesture interaction gets conflicted with Bottom Sheet interactions ?
+## My component gesture interaction conflicts with Bottom Sheet interactions
 
-To avoid the gesture interaction conflict between the Bottom Sheet and its content, you will need to wrap your component with `NativeViewGestureHandler` from `react-native-gesture-handler`
+In RNGH v3 (v6), wrap the conflicting native component with a `useNativeGesture({ disallowInterruption: true })` hook and `<GestureDetector>`:
 
 ```tsx
-import { NativeViewGestureHandler } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  useNativeGesture,
+} from 'react-native-gesture-handler';
 
-<NativeViewGestureHandler disallowInterruption={true}>
-   <AwesomeComponent />
-</NativeViewGestureHandler>
+const nativeGesture = useNativeGesture({
+  disallowInterruption: true,
+});
+
+<GestureDetector gesture={nativeGesture}>
+  <AwesomeComponent />
+</GestureDetector>;
 ```
+
+## Mixing RNGH v2 builder gestures with v6 (`simultaneousHandlers` / `waitFor`)
+
+RNGH v3 does **not** allow mixing legacy v2 `Gesture.Pan()` / `Gesture.Tap()` / `Gesture.Native()` builders with v3 hook gestures. Always pass gestures created with `usePanGesture`, `useTapGesture`, `useNativeGesture`, or `useSimultaneousGestures`.
+
+## Worklet errors or missing Babel plugin
+
+Verify `'react-native-worklets/plugin'` is present in `babel.config.js` (at the end of `plugins`) and restart Metro with `--reset-cache`.

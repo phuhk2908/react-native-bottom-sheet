@@ -54,16 +54,16 @@ Instead, install the prebuilt `.tgz` asset attached to a [GitHub Release](https:
 
 ```bash
 # npm
-npm install https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
+npm install https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.2/gorhom-bottom-sheet-6.0.0-alpha.2.tgz
 
 # pnpm
-pnpm add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
+pnpm add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.2/gorhom-bottom-sheet-6.0.0-alpha.2.tgz
 
 # bun
-bun add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
+bun add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.2/gorhom-bottom-sheet-6.0.0-alpha.2.tgz
 
 # yarn
-yarn add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.1/gorhom-bottom-sheet-6.0.0-alpha.1.tgz
+yarn add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v6.0.0-alpha.2/gorhom-bottom-sheet-6.0.0-alpha.2.tgz
 ```
 
 ### Dependencies (Reanimated v4 + Worklets + RNGH v3 — New Architecture Only)
@@ -117,8 +117,8 @@ npm run lint && npm run typescript && npm test && npm run build
 Pushing any `v*` tag triggers [`.github/workflows/release-tarball.yml`](./.github/workflows/release-tarball.yml), which validates (`lint`, `typescript`, `test`, `build`), runs `npm pack`, verifies tarball contents, and publishes a GitHub Release with `gorhom-bottom-sheet-<version>.tgz` attached:
 
 ```bash
-git tag v6.0.0-alpha.1
-git push origin v6.0.0-alpha.1
+git tag v6.0.0-alpha.2
+git push origin v6.0.0-alpha.2
 ```
 
 ## Versioning

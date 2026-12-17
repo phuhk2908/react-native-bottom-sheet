@@ -279,19 +279,19 @@ type animationConfigs = (
 
 ### waitFor
 
-[Read about `waitFor`](https://docs.swmansion.com/react-native-gesture-handler/docs/handler-common#waitfor).
+[Read about `requireToFail` in RNGH v3](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/gesture/#requiretofail).
 
-| type                     | default | required |
-| ------------------------ | ------- | -------- |
-| React.Ref \| React.Ref[] | []      | NO       |
+| type                                   | default   | required |
+| -------------------------------------- | --------- | -------- |
+| `PanGestureConfig['requireToFail']`    | undefined | NO       |
 
 ### simultaneousHandlers
 
-[Read about `simultaneousHandlers`](https://docs.swmansion.com/react-native-gesture-handler/docs/handler-common#simultaneoushandlers).
+[Read about `simultaneousWith` in RNGH v3](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/gesture/#simultaneouswith).
 
-| type                     | default | required |
-| ------------------------ | ------- | -------- |
-| React.Ref \| React.Ref[] | []      | NO       |
+| type                                   | default   | required |
+| -------------------------------------- | --------- | -------- |
+| `PanGestureConfig['simultaneousWith']` | undefined | NO       |
 
 ### activeOffsetX
 
@@ -327,7 +327,7 @@ type animationConfigs = (
 
 ### gestureEventsHandlersHook
 
-Custom hook to provide pan gesture events handler, which will allow advance and customize handling for pan gesture.
+Custom hook to provide pan gesture events handler, which will allow advance and customize handling for pan gesture. In v6 (RNGH v3), `handleOnStart` and `handleOnChange` receive `PanGestureActiveEvent`, while `handleOnEnd` and `handleOnFinalize` receive `PanGestureDeactivateEvent` / `PanGestureFinalizeEvent` (`event.canceled`).
 
 | type                          | default                         | required |
 | ----------------------------- | ------------------------------- | -------- |
