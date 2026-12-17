@@ -1,0 +1,94 @@
+name: Release Tarball
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-tarball:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Typecheck
+        run: yarn typescript
+
+      - name: Test
+        run: yarn test
+
+      - name: Build
+        run: yarn build
+
+      - name: Pack tarball and verify contents
+        id: pack
+        run: |
+          TARBALL=$(npm pack | tail -n 1)
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+          TAR_LIST=$(tar -tzf "$TARBALL")
+          printf '%s\n' "$TAR_LIST" | grep -q '^package/lib/commonjs/index\.js$'
+          printf '%s\n' "$TAR_LIST" | grep -q '^package/lib/module/index\.js$'
+          printf '%s\n' "$TAR_LIST" | grep -q '^package/lib/typescript/index\.d\.ts$'
+          printf '%s\n' "$TAR_LIST" | grep -q '^package/mock\.js$'
+          printf '%s\n' "$TAR_LIST" | grep -q '^package/src/index\.ts$'
+          ! printf '%s\n' "$TAR_LIST" | grep -q '__tests__'
+          ! printf '%s\n' "$TAR_LIST" | grep -q '^package/lib/.*/bottomSheetDebugView'
+
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bottom-sheet-tarball
+          path: ${{ steps.pack.outputs.tarball }}
+
+      - name: Publish GitHub Release with tarball
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+          REPO: ${{ github.repository }}
+        run: |
+          DOWNLOAD_URL="https://github.com/${REPO}/releases/download/${TAG}/${TARBALL}"
+          NOTES=$(cat <<EOF
+          Prebuilt tarball with compiled \`lib/\` (CommonJS, ESM, TypeScript declarations), \`src/\`, and \`mock.js\`.
+
+          ### Install
+
+          \`\`\`bash
+          # npm
+          npm install ${DOWNLOAD_URL}
+
+          # pnpm
+          pnpm add ${DOWNLOAD_URL}
+
+          # bun
+          bun add ${DOWNLOAD_URL}
+
+          # yarn
+          yarn add ${DOWNLOAD_URL}
+          \`\`\`
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$TARBALL" --clobber
+          else
+            gh release create "$TAG" "$TARBALL" --title "$TAG" --notes "$NOTES"
+          fi
