@@ -46,6 +46,26 @@ bun add @gorhom/bottom-sheet@^5
 yarn add @gorhom/bottom-sheet@^5
 ```
 
+### Install from GitHub Release (Prebuilt Tarball)
+
+Do not install directly from a GitHub branch URL (`github:owner/repo#branch`), because `lib/` is gitignored and TypeScript types (`lib/typescript/index.d.ts`) as well as CommonJS/ESM entrypoints (`lib/commonjs`, `lib/module`) are built at release time.
+
+Instead, install the prebuilt `.tgz` asset attached to a [GitHub Release](https://github.com/phuhk2908/react-native-bottom-sheet/releases):
+
+```bash
+# npm
+npm install https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+
+# pnpm
+pnpm add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+
+# bun
+bun add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+
+# yarn
+yarn add https://github.com/phuhk2908/react-native-bottom-sheet/releases/download/v5.2.14-reanimated4/gorhom-bottom-sheet-5.2.14.tgz
+```
+
 ### Dependencies
 
 #### With Reanimated v4 (New Architecture)
@@ -92,14 +112,23 @@ Make sure `'react-native-reanimated/plugin'` is configured in your `babel.config
 
 ## Development
 
-Repo scripts (`bootstrap`, `build`, `lint`, `typescript`, `example`) support `npm`, `pnpm`, `bun`, and `yarn`:
+Repo scripts (`bootstrap`, `build`, `lint`, `test`, `typescript`, `example`) support `npm`, `pnpm`, `bun`, and `yarn`:
 
 ```bash
 # Install root and example dependencies
 npm run bootstrap # or: pnpm run bootstrap / bun run bootstrap / yarn bootstrap
 
-# Lint, typecheck, and build library
-npm run lint && npm run typescript && npm run build
+# Lint, typecheck, test, and build library
+npm run lint && npm run typescript && npm test && npm run build
+```
+
+### Releasing a Prebuilt Tarball
+
+Pushing any `v*` tag triggers [`.github/workflows/release-tarball.yml`](./.github/workflows/release-tarball.yml), which validates (`lint`, `typescript`, `test`, `build`), runs `npm pack`, verifies tarball contents, and publishes a GitHub Release with `gorhom-bottom-sheet-<version>.tgz` attached:
+
+```bash
+git tag v5.2.15-reanimated4
+git push origin v5.2.15-reanimated4
 ```
 
 ## Versioning
