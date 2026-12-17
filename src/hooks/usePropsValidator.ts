@@ -92,7 +92,7 @@ export const usePropsValidator = ({
 
     invariant(
       containerOffset === undefined,
-      `'containerHeight' is deprecated, please use 'containerLayoutState'.`
+      `'containerOffset' is deprecated, please use 'containerLayoutState'.`
     );
 
     // animations

@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
 import type { ViewProps as RNViewProps } from 'react-native';
-import type { GestureRef } from 'react-native-gesture-handler/lib/typescript/handlers/gestures/gesture';
+import type { PanGesture } from 'react-native-gesture-handler';
+
+type ExternalGestureRef = Exclude<
+  Parameters<PanGesture['simultaneousWithExternalGesture']>[0],
+  unknown[]
+>;
 
 export type BottomSheetDraggableViewProps = RNViewProps & {
-  nativeGestureRef?: Exclude<GestureRef, number>;
-  refreshControlGestureRef?: Exclude<GestureRef, number>;
+  nativeGestureRef?: ExternalGestureRef;
+  refreshControlGestureRef?: ExternalGestureRef;
   children: ReactNode[] | ReactNode;
 };

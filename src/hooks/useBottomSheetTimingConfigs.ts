@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import type { EasingFunction } from 'react-native';
 import type {
+  EasingFunction,
   EasingFunctionFactory,
   ReduceMotion,
 } from 'react-native-reanimated';

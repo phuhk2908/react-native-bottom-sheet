@@ -6,8 +6,8 @@ import type { Primitive } from '../types';
 export const useReactiveSharedValue = <T>(
   value: T
 ): T extends Primitive ? SharedValue<T> : T => {
-  const initialValueRef = useRef<T>(null);
-  const valueRef = useRef<SharedValue<T>>(null);
+  const initialValueRef = useRef<T | null>(null);
+  const valueRef = useRef<SharedValue<T> | null>(null);
 
   if (value && typeof value === 'object' && 'value' in value) {
     /**
@@ -15,22 +15,24 @@ export const useReactiveSharedValue = <T>(
      * then we do not initialize another one.
      */
   } else if (valueRef.current === null) {
-    // @ts-expect-error
     initialValueRef.current = value;
     /**
      * if value is an object, then we need to
      * pass a clone.
      */
-    if (typeof value === 'object') {
-      // @ts-expect-error
-      valueRef.current = makeMutable({ ...value });
+    if (value !== null && typeof value === 'object') {
+      valueRef.current = makeMutable<T>({ ...value });
     } else {
-      // @ts-expect-error
       valueRef.current = makeMutable(value);
     }
-  } else if (initialValueRef.current !== value) {
-    valueRef.current.value = value as T;
   }
+
+  useEffect(() => {
+    if (valueRef.current && initialValueRef.current !== value) {
+      initialValueRef.current = value;
+      valueRef.current.value = value as T;
+    }
+  }, [value]);
 
   useEffect(() => {
     return () => {

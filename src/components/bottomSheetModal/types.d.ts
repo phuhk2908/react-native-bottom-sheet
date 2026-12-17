@@ -7,7 +7,7 @@ export interface BottomSheetModalPrivateMethods {
   dismiss: (force?: boolean) => void;
   minimize: () => void;
   restore: () => void;
-  status: React.MutableRefObject<MODAL_STATUS>;
+  status: { current: MODAL_STATUS };
 }
 
 export type BottomSheetModalStackBehavior = keyof typeof MODAL_STACK_BEHAVIOR;

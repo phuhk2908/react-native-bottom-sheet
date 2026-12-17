@@ -1,6 +1,6 @@
 # React Native Bottom Sheet
 
-[![Reanimated v3 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/master?label=Reanimated%20v3&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v2 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v4?label=Reanimated%20v2&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)  [![Reanimated v1 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v2?label=Reanimated%20v1&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)<br>
+[![Reanimated v3 & v4 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/master?label=Reanimated%20v3%20%26%20v4&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![Reanimated v2 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v4?label=Reanimated%20v2&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)  [![Reanimated v1 version](https://img.shields.io/github/package-json/v/gorhom/react-native-bottom-sheet/v2?label=Reanimated%20v1&style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet)<br>
 [![license](https://img.shields.io/npm/l/@gorhom/bottom-sheet?style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![npm](https://img.shields.io/badge/types-included-blue?style=flat-square)](https://www.npmjs.com/package/@gorhom/bottom-sheet) [![runs with expo](https://img.shields.io/badge/Runs%20with%20Expo-4630EB.svg?style=flat-square&logo=EXPO&labelColor=f3f3f3&logoColor=000)](https://expo.io/) <br> ![NPM Downloads](https://img.shields.io/npm/dw/%40gorhom%2Fbottom-sheet?style=flat-square)
 
 
@@ -20,7 +20,7 @@ A performant interactive bottom sheet with fully configurable options 🚀
 - Support [pull to refresh](https://gorhom.dev/react-native-bottom-sheet/pull-to-refresh) for scrollables.
 - Support `FlatList`, `SectionList`, `ScrollView` & `View` scrolling interactions, [read more](https://gorhom.dev/react-native-bottom-sheet/scrollables).
 - Support `React Navigation` Integration, [read more](https://gorhom.dev/react-native-bottom-sheet/react-navigation-integration).
-- Compatible with `Reanimated` v1-3.
+- Compatible with `Reanimated` v1-4.
 - Compatible with `Expo`.
 - Accessibility support.
 - Written in `TypeScript`.
@@ -30,11 +30,83 @@ A performant interactive bottom sheet with fully configurable options 🚀
 
 Check out [the documentation website](https://gorhom.dev/react-native-bottom-sheet).
 
+## Installation
+
+```bash
+# npm
+npm install @gorhom/bottom-sheet@^5
+
+# pnpm
+pnpm add @gorhom/bottom-sheet@^5
+
+# bun
+bun add @gorhom/bottom-sheet@^5
+
+# yarn
+yarn add @gorhom/bottom-sheet@^5
+```
+
+### Dependencies
+
+#### With Reanimated v4 (New Architecture)
+
+```bash
+# npm
+npm install react-native-reanimated react-native-worklets react-native-gesture-handler
+
+# pnpm
+pnpm add react-native-reanimated react-native-worklets react-native-gesture-handler
+
+# bun
+bun add react-native-reanimated react-native-worklets react-native-gesture-handler
+
+# yarn
+yarn add react-native-reanimated react-native-worklets react-native-gesture-handler
+
+# Expo
+npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
+```
+
+Make sure `'react-native-worklets/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app.
+
+#### With Reanimated v3
+
+```bash
+# npm
+npm install react-native-reanimated react-native-gesture-handler
+
+# pnpm
+pnpm add react-native-reanimated react-native-gesture-handler
+
+# bun
+bun add react-native-reanimated react-native-gesture-handler
+
+# yarn
+yarn add react-native-reanimated react-native-gesture-handler
+
+# Expo
+npx expo install react-native-reanimated react-native-gesture-handler
+```
+
+Make sure `'react-native-reanimated/plugin'` is configured in your `babel.config.js` and `GestureHandlerRootView` wraps your app.
+
+## Development
+
+Repo scripts (`bootstrap`, `build`, `lint`, `typescript`, `example`) support `npm`, `pnpm`, `bun`, and `yarn`:
+
+```bash
+# Install root and example dependencies
+npm run bootstrap # or: pnpm run bootstrap / bun run bootstrap / yarn bootstrap
+
+# Lint, typecheck, and build library
+npm run lint && npm run typescript && npm run build
+```
+
 ## Versioning
 
 This library been written in 3 versions of `Reanimated`, and kept all implementation in separate branches:
 
-- **`v5`** | [branch](https://github.com/gorhom/react-native-bottom-sheet/tree/master) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/master/CHANGELOG.md) : written with `Reanimated v3` & `Gesture Handler v2`.
+- **`v5`** | [branch](https://github.com/gorhom/react-native-bottom-sheet/tree/master) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/master/CHANGELOG.md) : written with `Reanimated v3 & v4` & `Gesture Handler v2`.
 
 - `v4` (not maintained) | [branch](https://github.com/gorhom/react-native-bottom-sheet/tree/v4) | [changelog](https://github.com/gorhom/react-native-bottom-sheet/blob/v4/CHANGELOG.md) : written with `Reanimated v2`.
 

@@ -3,6 +3,7 @@ import { LayoutChangeEvent, StyleSheet } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
+  type SharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
 import { useSafeAreaFrame } from 'react-native-safe-area-context';
@@ -10,8 +11,8 @@ import { ShowcaseLabel, useShowcaseTheme } from '@gorhom/showcase-template';
 import { MIDDLE_SNAP_POINT } from './LocationListBottomSheet';
 
 interface WeatherProps {
-  animatedPosition: Animated.SharedValue<number>;
-  animatedIndex: Animated.SharedValue<number>;
+  animatedPosition: SharedValue<number>;
+  animatedIndex: SharedValue<number>;
 }
 
 const SPACE = 8;
@@ -54,7 +55,7 @@ const Weather = ({ animatedIndex, animatedPosition }: WeatherProps) => {
         },
       ],
     };
-  }, [animatedIndex.value, animatedPosition.value, height, screenHeight]);
+  }, [animatedIndex, animatedPosition, height, screenHeight]);
   const containerStyle = useMemo(
     () => [
       styles.container,

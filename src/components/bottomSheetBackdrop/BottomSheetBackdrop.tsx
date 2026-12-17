@@ -11,11 +11,11 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
   interpolate,
-  runOnJS,
   useAnimatedReaction,
   useAnimatedStyle,
 } from 'react-native-reanimated';
 import { useBottomSheet } from '../../hooks';
+import { scheduleOnRN } from '../../utilities';
 import {
   DEFAULT_ACCESSIBILITY_HINT,
   DEFAULT_ACCESSIBILITY_LABEL,
@@ -89,7 +89,7 @@ const BottomSheetBackdropComponent = ({
   //#region tap gesture
   const tapHandler = useMemo(() => {
     const gesture = Gesture.Tap().onEnd(() => {
-      runOnJS(handleOnPress)();
+      scheduleOnRN(handleOnPress);
     });
     return gesture;
   }, [handleOnPress]);
@@ -125,9 +125,9 @@ const BottomSheetBackdropComponent = ({
       if (shouldDisableTouchability === previous) {
         return;
       }
-      runOnJS(handleContainerTouchability)(shouldDisableTouchability);
+      scheduleOnRN(handleContainerTouchability, shouldDisableTouchability);
     },
-    [disappearsOnIndex]
+    [animatedIndex, disappearsOnIndex, handleContainerTouchability]
   );
 
   // addressing updating the state after unmounting.

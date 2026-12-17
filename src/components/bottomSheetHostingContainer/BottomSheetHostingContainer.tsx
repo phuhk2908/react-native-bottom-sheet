@@ -119,7 +119,7 @@ function BottomSheetHostingContainerComponent({
       pointerEvents="box-none"
       onLayout={shouldCalculateHeight ? handleLayoutEvent : undefined}
       style={containerStyle}
-      collapsable={true}
+      collapsable={false}
     >
       {children}
     </View>

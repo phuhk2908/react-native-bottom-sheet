@@ -31,7 +31,7 @@ const CustomHandleComponent: React.FC<CustomHandleProps> = ({
         [-1, 0, 1],
         Extrapolation.CLAMP
       ),
-    [animatedIndex.value]
+    [animatedIndex]
   );
   //#endregion
 
@@ -48,7 +48,7 @@ const CustomHandleComponent: React.FC<CustomHandleProps> = ({
       borderTopLeftRadius: borderTopRadius,
       borderTopRightRadius: borderTopRadius,
     };
-  }, [animatedIndex.value]);
+  }, [animatedIndex]);
   const leftIndicatorStyle = useMemo(
     () => ({
       ...styles.indicator,
@@ -74,7 +74,7 @@ const CustomHandleComponent: React.FC<CustomHandleProps> = ({
         }
       ),
     };
-  }, [animatedIndex.value, indicatorTransformOriginY.value]);
+  }, [animatedIndex, indicatorTransformOriginY]);
   const rightIndicatorStyle = useMemo(
     () => ({
       ...styles.indicator,
@@ -100,7 +100,7 @@ const CustomHandleComponent: React.FC<CustomHandleProps> = ({
         }
       ),
     };
-  }, [animatedIndex.value, indicatorTransformOriginY.value]);
+  }, [animatedIndex, indicatorTransformOriginY]);
   //#endregion
 
   // render

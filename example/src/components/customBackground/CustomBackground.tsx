@@ -22,7 +22,7 @@ const CustomBackgroundComponent: React.FC<CustomBackgroundProps> = ({
         ['#ffffff', '#a8b5eb']
       ),
     }),
-    [animatedIndex.value]
+    [animatedIndex]
   );
   const containerStyle = useMemo(
     () => [styles.container, style, containerAnimatedStyle],

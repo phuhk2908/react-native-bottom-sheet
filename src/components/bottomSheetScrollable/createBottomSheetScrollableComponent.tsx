@@ -89,7 +89,6 @@ export function createBottomSheetScrollableComponent<T, P>(
       () =>
         draggableGesture
           ? Gesture.Native()
-              // @ts-expect-error
               .simultaneousWithExternalGesture(draggableGesture)
               .shouldCancelWhenOutside(false)
           : undefined,

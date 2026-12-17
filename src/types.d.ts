@@ -133,7 +133,7 @@ export type ScrollableState = {
 export type Scrollable = FlatList | ScrollView | SectionList;
 export type ScrollableRef = {
   id: number;
-  node: React.RefObject<Scrollable>;
+  node: React.RefObject<Scrollable | null>;
 };
 export type ScrollableEvent = (
   event: Pick<NativeSyntheticEvent<NativeScrollEvent>, 'nativeEvent'>
@@ -150,8 +150,11 @@ export interface TimingConfig {
 export type SpringConfig = {
   stiffness?: number;
   overshootClamping?: boolean;
+  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
   restDisplacementThreshold?: number;
+  /** @deprecated Removed in Reanimated 4; use `energyThreshold` instead. */
   restSpeedThreshold?: number;
+  energyThreshold?: number;
   velocity?: number;
   reduceMotion?: ReduceMotion;
 } & (
@@ -225,7 +228,7 @@ type ScrollEventHandlerCallbackType<C = never> = (
 ) => void;
 
 export type ScrollEventsHandlersHookType = (
-  ref: React.RefObject<Scrollable>,
+  ref: React.RefObject<Scrollable | null>,
   contentOffsetY: SharedValue<number>
 ) => {
   handleOnScroll?: ScrollEventHandlerCallbackType;

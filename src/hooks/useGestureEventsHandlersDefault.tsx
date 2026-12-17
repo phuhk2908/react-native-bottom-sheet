@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Keyboard, Platform } from 'react-native';
-import { runOnJS, useSharedValue } from 'react-native-reanimated';
+import { useSharedValue } from 'react-native-reanimated';
 import {
   ANIMATION_SOURCE,
   GESTURE_SOURCE,
@@ -11,6 +11,7 @@ import type {
   GestureEventHandlerCallbackType,
   GestureEventsHandlersHookType,
 } from '../types';
+import { scheduleOnRN } from '../utilities';
 import { clamp } from '../utilities/clamp';
 import { snapPoint } from '../utilities/snapPoint';
 import { useBottomSheetInternal } from './useBottomSheetInternal';
@@ -28,14 +29,6 @@ const INITIAL_CONTEXT: GestureEventContextType = {
 };
 
 const dismissKeyboard = Keyboard.dismiss;
-
-// biome-ignore lint: to be addressed!
-const resetContext = (context: any) => {
-  'worklet';
-  Object.keys(context).forEach(key => {
-    context[key] = undefined;
-  });
-};
 
 export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
   () => {
@@ -74,26 +67,21 @@ export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
           initialKeyboardStatus === KEYBOARD_STATUS.SHOWN
         ) {
           initialKeyboardStatus = KEYBOARD_STATUS.HIDDEN;
-          runOnJS(dismissKeyboard)();
+          scheduleOnRN(dismissKeyboard);
         }
 
-        // store current animated position
+        // store current animated position and lock scrollable position if scrolled
+        const isScrollablePositionLocked =
+          animatedScrollableState.get().contentOffsetY > 0
+            ? true
+            : context.value.isScrollablePositionLocked;
+
         context.value = {
           ...context.value,
           initialPosition: animatedPosition.value,
           initialKeyboardStatus,
+          isScrollablePositionLocked,
         };
-
-        /**
-         * if the scrollable content is scrolled, then
-         * we lock the position.
-         */
-        if (animatedScrollableState.get().contentOffsetY > 0) {
-          context.value = {
-            ...context.value,
-            isScrollablePositionLocked: true,
-          };
-        }
       },
       [
         stopAnimation,
@@ -355,7 +343,7 @@ export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
                   animatedKeyboardState.get().heightWithinContainer
             )
           ) {
-            runOnJS(dismissKeyboard)();
+            scheduleOnRN(dismissKeyboard);
           }
         }
 
@@ -430,7 +418,7 @@ export const useGestureEventsHandlersDefault: GestureEventsHandlersHookType =
     const handleOnFinalize: GestureEventHandlerCallbackType = useCallback(
       function handleOnFinalize() {
         'worklet';
-        resetContext(context);
+        context.set({ ...INITIAL_CONTEXT });
       },
       [context]
     );

@@ -1,7 +1,6 @@
 import type React from 'react';
 import type { ViewProps } from 'react-native';
 import type { PanGestureHandlerProperties } from 'react-native-gesture-handler';
-import type { useInteractivePanGestureHandlerConfigs } from '../../hooks/useGestureHandler';
 import type {
   BottomSheetVariables,
   NullableAccessibilityProps,
@@ -42,7 +41,7 @@ export type BottomSheetHandleContainerProps = Pick<
     'enableHandlePanningGesture' | 'handleIndicatorStyle' | 'handleStyle'
   > &
   Pick<
-    useInteractivePanGestureHandlerConfigs,
+    BottomSheetProps,
     | 'enableOverDrag'
     | 'enablePanDownToClose'
     | 'overDragResistanceFactor'

@@ -41,7 +41,7 @@ export const LocationListBottomSheet = forwardRef<
     () => ({
       opacity: index.value,
     }),
-    [index.value]
+    [index]
   );
   const scrollViewStyle = useMemo(
     () => [styles.scrollView, scrollViewAnimatedStyle],

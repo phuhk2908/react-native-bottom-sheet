@@ -1,4 +1,4 @@
-import { type ComponentProps, memo } from 'react';
+import { memo } from 'react';
 import { FlatList as RNFlatList } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SCROLLABLE_TYPE } from '../../constants';
@@ -8,10 +8,7 @@ import type {
   BottomSheetFlatListProps,
 } from './types';
 
-const AnimatedFlatList =
-  Animated.createAnimatedComponent<ComponentProps<typeof RNFlatList>>(
-    RNFlatList
-  );
+const AnimatedFlatList = Animated.createAnimatedComponent(RNFlatList);
 
 const BottomSheetFlatListComponent = createBottomSheetScrollableComponent<
   BottomSheetFlatListMethods,

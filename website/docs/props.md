@@ -179,7 +179,7 @@ Content height helps dynamic snap points calculation.
 
 | type                                    | default   | required |
 | --------------------------------------- | --------- | -------- |
-| number \| Animated.SharedValue\<number\> | undefined | NO       |
+| number \| SharedValue\<number\> | undefined | NO       |
 
 ### containerOffset
 
@@ -187,7 +187,7 @@ Container offset helps to accurately detect container offsets.
 
 | type                          | default   | required |
 | ----------------------------- | --------- | -------- |
-| Animated.SharedValue\<Insets\> | undefined | NO       |
+| SharedValue\<Insets\> | undefined | NO       |
 
 ### topInset
 
@@ -343,7 +343,7 @@ Animated value to be used as a callback for the index node internally.
 
 | type                          | default | required |
 | ----------------------------- | ------- | -------- |
-| Animated.SharedValue\<number\> | null    | NO       |
+| SharedValue\<number\> | null    | NO       |
 
 ### animatedPosition
 
@@ -351,7 +351,7 @@ Animated value to be used as a callback for the position node internally.
 
 | type                          | default | required |
 | ----------------------------- | ------- | -------- |
-| Animated.SharedValue\<number\> | null    | NO       |
+| SharedValue\<number\> | null    | NO       |
 
 ## Callbacks
 

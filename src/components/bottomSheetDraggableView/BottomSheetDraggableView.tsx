@@ -68,9 +68,9 @@ const BottomSheetDraggableViewComponent = ({
       gesture = gesture.requireExternalGestureToFail(waitFor);
     }
 
-    if (simultaneousHandlers) {
+    if (simultaneousHandlers.length > 0) {
       gesture = gesture.simultaneousWithExternalGesture(
-        simultaneousHandlers as never
+        ...(simultaneousHandlers as never[])
       );
     }
 

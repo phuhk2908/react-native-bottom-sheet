@@ -19,10 +19,15 @@ const BottomSheetModalProvider = ({ children }) => {
 };
 
 const BottomSheetBackdrop = NOOP;
+const BottomSheetHandle = NOOP;
 
 const BottomSheetComponent = props => {
   return props.children;
 };
+
+const BottomSheetDraggableView = BottomSheetComponent;
+const BottomSheetFooter = BottomSheetComponent;
+const BottomSheetFooterContainer = BottomSheetComponent;
 
 class BottomSheetModal extends React.Component {
   // Store mock data passed via present
@@ -87,6 +92,30 @@ const useBottomSheetModal = () => ({
 });
 
 const useBottomSheetAnimationConfigs = configs => configs;
+const useScrollEventsHandlersDefault = () => ({
+  handleOnScroll: NOOP,
+  handleOnBeginDrag: NOOP,
+  handleOnEndDrag: NOOP,
+  handleOnMomentumBegin: NOOP,
+  handleOnMomentumEnd: NOOP,
+});
+const useGestureEventsHandlersDefault = () => ({
+  handleOnStart: NOOP,
+  handleOnChange: NOOP,
+  handleOnEnd: NOOP,
+  handleOnFinalize: NOOP,
+});
+const useBottomSheetGestureHandlers = () => ({
+  contentPanGestureHandler: useGestureEventsHandlersDefault(),
+  handlePanGestureHandler: useGestureEventsHandlersDefault(),
+});
+const useScrollHandler = () => ({
+  scrollHandler: NOOP,
+  scrollableRef: { current: null },
+  scrollableContentOffsetY: NOOP_VALUE,
+});
+const useScrollableSetter = NOOP;
+const useBottomSheetScrollableCreator = () => BottomSheetComponent;
 
 const bottomSheetInternal = {
   stopAnimation: NOOP,
@@ -135,11 +164,12 @@ const SHEET_STATE = {
   FILL_PARENT: 4,
 };
 
-const SCROLLABLE_STATE = {
+const SCROLLABLE_STATUS = {
   LOCKED: 0,
   UNLOCKED: 1,
   UNDETERMINED: 2,
 };
+const SCROLLABLE_STATE = SCROLLABLE_STATUS;
 
 const SCROLLABLE_TYPE = {
   UNDETERMINED: 0,
@@ -150,12 +180,13 @@ const SCROLLABLE_TYPE = {
   VIRTUALIZEDLIST: 5,
 };
 
-const ANIMATION_STATE = {
+const ANIMATION_STATUS = {
   UNDETERMINED: 0,
   RUNNING: 1,
   STOPPED: 2,
   INTERRUPTED: 3,
 };
+const ANIMATION_STATE = ANIMATION_STATUS;
 
 const ANIMATION_SOURCE = {
   NONE: 0,
@@ -172,27 +203,93 @@ const ANIMATION_METHOD = {
   SPRING: 1,
 };
 
-const KEYBOARD_STATE = {
+const KEYBOARD_STATUS = {
   UNDETERMINED: 0,
   SHOWN: 1,
   HIDDEN: 2,
 };
+const KEYBOARD_STATE = KEYBOARD_STATUS;
 
 const SNAP_POINT_TYPE = {
   PROVIDED: 0,
   DYNAMIC: 1,
 };
 
+const ANIMATION_DURATION = 250;
+const ANIMATION_EASING = NOOP;
+const ANIMATION_CONFIGS = {
+  duration: ANIMATION_DURATION,
+  easing: ANIMATION_EASING,
+};
+
+const MODAL_STACK_BEHAVIOR = {
+  replace: 'replace',
+  push: 'push',
+  switch: 'switch',
+};
+
+const KEYBOARD_BEHAVIOR = {
+  interactive: 'interactive',
+  extend: 'extend',
+  fillParent: 'fillParent',
+};
+
+const KEYBOARD_BLUR_BEHAVIOR = {
+  none: 'none',
+  restore: 'restore',
+};
+
+const KEYBOARD_INPUT_MODE = {
+  adjustPan: 'adjustPan',
+  adjustResize: 'adjustResize',
+};
+
+const KEYBOARD_DISMISS_THRESHOLD = 12.5;
+
+const SCROLLABLE_DECELERATION_RATE_MAPPER = {
+  [SCROLLABLE_STATUS.UNDETERMINED]: 0,
+  [SCROLLABLE_STATUS.LOCKED]: 0,
+  [SCROLLABLE_STATUS.UNLOCKED]: 1,
+};
+
+const INITIAL_LAYOUT_VALUE = -999;
+const INITIAL_CONTAINER_LAYOUT = {
+  height: INITIAL_LAYOUT_VALUE,
+  offset: {
+    top: 0,
+    bottom: 0,
+    right: 0,
+    left: 0,
+  },
+};
+
 const ENUMS = {
   GESTURE_SOURCE,
   SHEET_STATE,
   SCROLLABLE_STATE,
+  SCROLLABLE_STATUS,
   SCROLLABLE_TYPE,
   ANIMATION_STATE,
+  ANIMATION_STATUS,
   ANIMATION_SOURCE,
   ANIMATION_METHOD,
   KEYBOARD_STATE,
+  KEYBOARD_STATUS,
   SNAP_POINT_TYPE,
+};
+
+const CONSTANTS = {
+  ANIMATION_CONFIGS,
+  ANIMATION_DURATION,
+  ANIMATION_EASING,
+  KEYBOARD_BEHAVIOR,
+  KEYBOARD_BLUR_BEHAVIOR,
+  KEYBOARD_DISMISS_THRESHOLD,
+  KEYBOARD_INPUT_MODE,
+  MODAL_STACK_BEHAVIOR,
+  SCROLLABLE_DECELERATION_RATE_MAPPER,
+  INITIAL_LAYOUT_VALUE,
+  INITIAL_CONTAINER_LAYOUT,
 };
 
 const createBottomSheetScrollableComponent = (_type, ScrollableComponent) => {
@@ -215,6 +312,10 @@ module.exports = {
   BottomSheetModalProvider,
   BottomSheetModal,
   BottomSheetBackdrop,
+  BottomSheetHandle,
+  BottomSheetDraggableView,
+  BottomSheetFooter,
+  BottomSheetFooterContainer,
 
   default: BottomSheet,
 
@@ -225,7 +326,15 @@ module.exports = {
   useBottomSheetInternal,
   useBottomSheetModalInternal,
   useBottomSheetDynamicSnapPoints,
+  useScrollEventsHandlersDefault,
+  useGestureEventsHandlersDefault,
+  useBottomSheetGestureHandlers,
+  useScrollHandler,
+  useScrollableSetter,
+  useBottomSheetScrollableCreator,
 
   ...ENUMS,
+  ...CONSTANTS,
   createBottomSheetScrollableComponent,
+  enableLogging: NOOP,
 };
