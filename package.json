@@ -32,6 +32,7 @@
   "scripts": {
     "typescript": "tsc --skipLibCheck --noEmit",
     "lint": "biome lint --error-on-warnings ./src",
+    "test": "jest",
     "build": "bob build && node scripts/pm.js run copy-dts && node scripts/pm.js run delete-dts.js && node scripts/pm.js run delete-debug-view",
     "copy-dts": "copyfiles -u 1 \"src/**/*.d.ts\" lib/typescript",
     "delete-debug-view": "node scripts/clean-lib.js --debug-view",
@@ -45,15 +46,20 @@
     "invariant": "^2.2.4"
   },
   "devDependencies": {
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-typescript": "^7.27.0",
     "@biomejs/biome": "2.4.10",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@jest/globals": "^29.7.0",
     "@react-native/babel-preset": "^0.83.0",
     "@release-it/conventional-changelog": "^10.0.1",
     "@types/invariant": "^2.2.34",
     "@types/react": "~19.2.10",
+    "babel-jest": "^29.7.0",
     "copyfiles": "^2.4.1",
     "husky": "^4.3.8",
+    "jest": "^29.7.0",
     "lint-staged": "^13.2.2",
     "react": "19.2.0",
     "react-native": "0.83.6",
